@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merch Store | AI Global Solution</title>
+  <meta name="description" content="The official AI Global Solution store — YARI, AARI and AI Global apparel and accessories. Every purchase supports AI workforce training." />
+  <link rel="icon" type="image/png" href="assets/aigs-header-logo.jpeg" />
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="aigs-dark.css" />
+  <style>
+    .store-toolbar{position:sticky;top:68px;z-index:300;background:rgba(6,15,30,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--hairline);padding:14px 0;}
+    .store-toolbar__in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;}
+    .store-filters{display:flex;gap:8px;flex-wrap:wrap;}
+    .fchip{font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--ink-75);padding:8px 16px;border-radius:999px;border:1px solid var(--hairline);background:var(--glass-1);cursor:pointer;transition:all var(--dur);}
+    .fchip:hover{color:var(--gold-bright);border-color:var(--gold-200);}
+    .fchip.active{color:#1a1206;background:linear-gradient(135deg,var(--gold),var(--gold-bright));border-color:transparent;}
+    .store-search{font-family:var(--font-body);font-size:14px;color:#fff;background:var(--glass-1);border:1px solid var(--hairline);border-radius:999px;padding:10px 18px;min-width:240px;}
+    .store-search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-100);}
+    .store-search::placeholder{color:var(--ink-40);}
+    .brand-sec{padding-top:48px;}
+    .brand-head{display:flex;align-items:center;gap:16px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--hairline);}
+    .brand-head__eyebrow{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40);}
+    .brand-head__name{font-family:var(--font-heading);font-weight:700;font-size:26px;color:#fff;}
+    .brand-head__count{margin-left:auto;font-family:var(--font-display);font-size:12px;color:var(--ink-55);border:1px solid var(--hairline);border-radius:999px;padding:6px 14px;}
+    .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+    @media(max-width:1024px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:760px){.pgrid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:460px){.pgrid{grid-template-columns:1fr;}}
+    .pcard{display:flex;flex-direction:column;background:var(--glass-2);border:1px solid var(--hairline);border-radius:var(--radius-lg);overflow:hidden;transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out),border-color var(--dur);}
+    .pcard:hover{transform:translateY(-4px);border-color:var(--gold-200);box-shadow:var(--ring-gold);}
+    .pcard__media{position:relative;aspect-ratio:1/1;background:#eef1f5;overflow:hidden;}
+    .pcard__media img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease-out);}
+    .pcard:hover .pcard__media img{transform:scale(1.05);}
+    .pcard__cat{position:absolute;top:12px;left:12px;font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(6,15,30,.7);backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px;}
+    .pcard__body{padding:18px;display:flex;flex-direction:column;flex:1;}
+    .pcard__eyebrow{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);margin-bottom:8px;}
+    .pcard__name{font-family:var(--font-heading);font-weight:600;font-size:15px;color:#fff;margin-bottom:6px;line-height:1.3;}
+    .pcard__desc{font-size:13px;color:var(--ink-55);line-height:1.5;flex:1;}
+    .pcard__foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+    .pcard__price{font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--gold-bright);}
+    .pcard__add{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-heading);font-size:12.5px;font-weight:600;color:var(--ink-90);background:var(--glass-3);border:1px solid var(--hairline);border-radius:999px;padding:8px 14px;cursor:pointer;transition:all var(--dur);}
+    .pcard__add:hover{color:#1a1206;background:linear-gradient(135deg,var(--gold),var(--gold-bright));border-color:transparent;}
+    .pcard.hidden{display:none;}
+    .no-results{display:none;text-align:center;padding:60px 0;color:var(--ink-55);}
+    .cart-pill{position:fixed;bottom:88px;right:28px;z-index:400;display:flex;align-items:center;gap:9px;font-family:var(--font-heading);font-weight:700;font-size:14px;color:#1a1206;background:linear-gradient(135deg,var(--gold),var(--gold-bright));border:none;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:var(--glow-gold);transform:translateY(20px);opacity:0;pointer-events:none;transition:all var(--dur) var(--ease-out);}
+    .cart-pill.show{transform:none;opacity:1;pointer-events:auto;}
+    .cart-toast{position:fixed;bottom:150px;right:28px;z-index:401;display:flex;align-items:center;gap:9px;font-size:14px;color:#fff;background:var(--navy);border:1px solid var(--teal-200);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow-lg);transform:translateX(140%);transition:transform var(--dur-slow) var(--ease-out);}
+    .cart-toast.show{transform:none;}
+    .cart-toast i{color:var(--teal-bright);font-size:18px;}
+  </style>
+</head>
+<body>
+
+  <header class="phero phero--center" style="padding-bottom:clamp(36px,5vw,56px);">
+    <div class="bg-dots"></div>
+    <div class="bg-word">STORE</div>
+    <div class="container">
+      <span class="tag"><span class="dot"></span>Official Store</span>
+      <h1>Wear the <span class="t-grad-gold">mission.</span></h1>
+      <p class="lead">YARI, AARI and AI Global apparel and accessories. Every purchase helps fund AI workforce training across our five states.</p>
+    </div>
+  </header>
+
+  <div class="store-toolbar">
+    <div class="container store-toolbar__in">
+      <div class="store-filters">
+        <button class="fchip active" data-filter="All">All</button>
+        <button class="fchip" data-filter="YARI">YARI</button>
+        <button class="fchip" data-filter="AARI">AARI</button>
+        <button class="fchip" data-filter="AIG">AI Global</button>
+      </div>
+      <input class="store-search" type="search" id="storeSearch" placeholder="Search hoodies, caps, mugs…">
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container" id="storeContent">
+      <section class="brand-sec" data-brand-section="YARI">
+  <div class="brand-head">
+    <img src="assets/yari-logo.jpeg" alt="YARI" class="logo-badge" style="width:60px;height:60px;">
+    <div class="brand-head__txt"><div class="brand-head__eyebrow">Youth Advancement &amp; Reinvestment Initiative</div><div class="brand-head__name">YARI</div></div>
+    <span class="brand-head__count">53 items</span>
+  </div>
+  <div class="pgrid"><article class="pcard" data-brand="YARI" data-search="yari signature slides comfortable slides, molded logo sole. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Slides</span><img src="merch-images/yari-signature-hoodie.jpg" alt="YARI Signature Slides" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Signature Slides</div>
+    <div class="pcard__desc">Comfortable slides, molded logo sole.</div>
+    <div class="pcard__foot"><span class="pcard__price">$42</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari bomber jacket black premium black bomber jacket, yari edition. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Bomber</span><img src="merch-images/yari-hoodie-white.jpg" alt="YARI Bomber Jacket Black" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Bomber Jacket Black</div>
+    <div class="pcard__desc">Premium black bomber jacket, YARI edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$98</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari green hoodie fresh green hoodie, bold yari mark. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/yari-hoodie-burgundy.jpg" alt="YARI Green Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Green Hoodie</div>
+    <div class="pcard__desc">Fresh green hoodie, bold YARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari white hoodie clean white hoodie, signature cut. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/yari-hoodie-forest.jpg" alt="YARI White Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI White Hoodie</div>
+    <div class="pcard__desc">Clean white hoodie, signature cut.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari rosegold joggers rosegold edition slim-fit joggers. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/yari-rosegold-hoodie.jpg" alt="YARI Rosegold Joggers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Rosegold Joggers</div>
+    <div class="pcard__desc">Rosegold edition slim-fit joggers.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari white mug 11oz ceramic mug, clean white finish. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/yari-momentum-tee.jpg" alt="YARI White Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI White Mug</div>
+    <div class="pcard__desc">11oz ceramic mug, clean white finish.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari black cap structured black cap, embroidered yari mark. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/yari-clean-slate-tee.jpg" alt="YARI Black Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Black Cap</div>
+    <div class="pcard__desc">Structured black cap, embroidered YARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari sky blue t-shirt sky blue tee, lightweight everyday wear. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/yari-tee-olive.jpg" alt="YARI Sky Blue T-Shirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Sky Blue T-Shirt</div>
+    <div class="pcard__desc">Sky blue tee, lightweight everyday wear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari travel tumbler double-wall insulated travel tumbler. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Tumbler</span><img src="merch-images/yari-tee-sky-blue.jpg" alt="YARI Travel Tumbler" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Travel Tumbler</div>
+    <div class="pcard__desc">Double-wall insulated travel tumbler.</div>
+    <div class="pcard__foot"><span class="pcard__price">$28</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari tote bag canvas tote, carry your mission everywhere. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Tote Bag</span><img src="merch-images/yari-rosegold-tee.jpg" alt="YARI Tote Bag" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Tote Bag</div>
+    <div class="pcard__desc">Canvas tote, carry your mission everywhere.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari crewneck burgundy burgundy crewneck, mid-weight fleece. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/yari-crewneck-black.jpg" alt="YARI Crewneck Burgundy" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Crewneck Burgundy</div>
+    <div class="pcard__desc">Burgundy crewneck, mid-weight fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari crewneck green forest green crewneck for every season. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/yari-crewneck-burgundy.jpg" alt="YARI Crewneck Green" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Crewneck Green</div>
+    <div class="pcard__desc">Forest green crewneck for every season.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari rosegold hoodie premium rosegold limited edition hoodie. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/yari-rosegold-crewneck.jpg" alt="YARI Rosegold Hoodie Premium" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Rosegold Hoodie Premium</div>
+    <div class="pcard__desc">Rosegold limited edition hoodie.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari charcoal joggers athletic fit, all-day comfort. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/yari-joggers-charcoal.jpg" alt="YARI Charcoal Joggers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Charcoal Joggers</div>
+    <div class="pcard__desc">Athletic fit, all-day comfort.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari logo keychain enamel logo keychain, carry the brand. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Keychain</span><img src="merch-images/yari-joggers-onyx.jpg" alt="YARI Logo Keychain" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Logo Keychain</div>
+    <div class="pcard__desc">Enamel logo keychain, carry the brand.</div>
+    <div class="pcard__foot"><span class="pcard__price">$12</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari rosegold mug rosegold glazed ceramic, 11oz. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/yari-rosegold-joggers.jpg" alt="YARI Rosegold Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Rosegold Mug</div>
+    <div class="pcard__desc">Rosegold glazed ceramic, 11oz.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari charcoal joggers classic classic charcoal jogger sweatpants. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/yari-jacket.jpg" alt="YARI Charcoal Joggers Classic" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Charcoal Joggers Classic</div>
+    <div class="pcard__desc">Classic charcoal jogger sweatpants.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari wireless charger 10w wireless charger, brand-forward. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Wireless Charger</span><img src="merch-images/yari-windbreaker-black.jpg" alt="YARI Wireless Charger" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Wireless Charger</div>
+    <div class="pcard__desc">10W wireless charger, brand-forward.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari mouse pad extended mouse pad, desk-ready. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Desk Mat</span><img src="merch-images/yari-crop-white.jpg" alt="YARI Mouse Pad" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Mouse Pad</div>
+    <div class="pcard__desc">Extended mouse pad, desk-ready.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari crewneck sweatshirt classic crewneck sweatshirt, yari mark. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/yari-v2-cap.jpg" alt="YARI Crewneck Sweatshirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Crewneck Sweatshirt</div>
+    <div class="pcard__desc">Classic crewneck sweatshirt, YARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari white t-shirt clean white everyday tee. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/yari-cap-silver.jpg" alt="YARI White T-Shirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI White T-Shirt</div>
+    <div class="pcard__desc">Clean white everyday tee.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari black crewneck sweatshirt black crewneck sweatshirt, premium fleece. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/yari-copper-cap.jpg" alt="YARI Black Crewneck Sweatshirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Black Crewneck Sweatshirt</div>
+    <div class="pcard__desc">Black crewneck sweatshirt, premium fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari rosegold crewneck sweatshirt rosegold crewneck sweatshirt, limited edition. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/yari-rosegold-cap.jpg" alt="YARI Rosegold Crewneck Sweatshirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Rosegold Crewneck Sweatshirt</div>
+    <div class="pcard__desc">Rosegold crewneck sweatshirt, limited edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari backpack black spacious, laptop-ready daypack. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/yari-beanie-black.jpg" alt="YARI Backpack Black" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Backpack Black</div>
+    <div class="pcard__desc">Spacious, laptop-ready daypack.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari silver cap silver chrome cap, premium embroidery. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/yari-bucket-hat-black.jpg" alt="YARI Silver Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Silver Cap</div>
+    <div class="pcard__desc">Silver chrome cap, premium embroidery.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari wrist watch minimalist timepiece, logo dial. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Watch</span><img src="merch-images/yari-visor.jpg" alt="YARI Wrist Watch" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Wrist Watch</div>
+    <div class="pcard__desc">Minimalist timepiece, logo dial.</div>
+    <div class="pcard__foot"><span class="pcard__price">$78</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari black mug 11oz ceramic mug. fuel the focus. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/yari-black-backpack.jpg" alt="YARI Black Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Black Mug</div>
+    <div class="pcard__desc">11oz ceramic mug. Fuel the focus.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari rosegold backpack rosegold premium backpack edition. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/yari-rally-pack.jpg" alt="YARI Rosegold Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Rosegold Backpack</div>
+    <div class="pcard__desc">Rosegold premium backpack edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$62</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari baseball cap structured baseball cap, embroidered yari mark. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/yari-rosegold-backpack.jpg" alt="YARI Baseball Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Baseball Cap</div>
+    <div class="pcard__desc">Structured baseball cap, embroidered YARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari cap black clean black cap, bold yari logo. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/yari-v2-tote.jpg" alt="YARI Cap Black" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Cap Black</div>
+    <div class="pcard__desc">Clean black cap, bold YARI logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari scarf soft woven scarf, winter essential. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Scarf</span><img src="merch-images/yari-rosegold-tote.jpg" alt="YARI Scarf" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Scarf</div>
+    <div class="pcard__desc">Soft woven scarf, winter essential.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari classic hoodie classic heavyweight hoodie, everyday essential. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/yari-duffle-navy.jpg" alt="YARI Classic Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Classic Hoodie</div>
+    <div class="pcard__desc">Classic heavyweight hoodie, everyday essential.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari notebook dotted grid, lay-flat binding. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/yari-black-mug.jpg" alt="YARI Notebook" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Notebook</div>
+    <div class="pcard__desc">Dotted grid, lay-flat binding.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari journal premium journal, soft cover, lined pages. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/yari-morning-mug.jpg" alt="YARI Journal" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Journal</div>
+    <div class="pcard__desc">Premium journal, soft cover, lined pages.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari graphic tee bold graphic tee, statement print. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/yari-rosegold-mug.jpg" alt="YARI Graphic Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Graphic Tee</div>
+    <div class="pcard__desc">Bold graphic tee, statement print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari snapback cap adjustable snapback, embroidered logo. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/yari-tumbler.jpg" alt="YARI Snapback Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Snapback Cap</div>
+    <div class="pcard__desc">Adjustable snapback, embroidered logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari windbreaker jacket lightweight windbreaker, bold yari style. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Windbreaker</span><img src="merch-images/yari-water-bottle.jpg" alt="YARI Windbreaker Jacket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Windbreaker Jacket</div>
+    <div class="pcard__desc">Lightweight windbreaker, bold YARI style.</div>
+    <div class="pcard__foot"><span class="pcard__price">$78</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari essential tee essential everyday tee, soft cotton. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/yari-laptop-sleeve.jpg" alt="YARI Essential Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Essential Tee</div>
+    <div class="pcard__desc">Essential everyday tee, soft cotton.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari explorer backpack adventure-ready backpack, multiple compartments. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/yari-notebook.jpg" alt="YARI Explorer Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Explorer Backpack</div>
+    <div class="pcard__desc">Adventure-ready backpack, multiple compartments.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari bucket hat relaxed bucket hat, all-season wear. headwear yari">
+  <div class="pcard__media"><span class="pcard__cat">Bucket Hat</span><img src="merch-images/yari-black-wallet.jpg" alt="YARI Bucket Hat" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Headwear</span></div>
+    <div class="pcard__name">YARI Bucket Hat</div>
+    <div class="pcard__desc">Relaxed bucket hat, all-season wear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari logo stickers assorted vinyl stickers, show your brand. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Sticker Pack</span><img src="merch-images/yari-socks.jpg" alt="YARI Logo Stickers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Logo Stickers</div>
+    <div class="pcard__desc">Assorted vinyl stickers, show your brand.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari desk mat extended desk mat, large format. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Desk Mat</span><img src="merch-images/yari-phone-grip.jpg" alt="YARI Desk Mat" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Desk Mat</div>
+    <div class="pcard__desc">Extended desk mat, large format.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari logo plaque metal logo plaque, premium wall decor. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Wall Sign</span><img src="merch-images/yari-wireless-charger.jpg" alt="YARI Logo Plaque" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Logo Plaque</div>
+    <div class="pcard__desc">Metal logo plaque, premium wall decor.</div>
+    <div class="pcard__foot"><span class="pcard__price">$42</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari carry pouch compact carry pouch, everyday essentials. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Pouch</span><img src="merch-images/yari-keychain.jpg" alt="YARI Carry Pouch" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Carry Pouch</div>
+    <div class="pcard__desc">Compact carry pouch, everyday essentials.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari sport bottle bpa-free sport bottle, leak-proof. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Water Bottle</span><img src="merch-images/yari-watch.jpg" alt="YARI Sport Bottle" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Sport Bottle</div>
+    <div class="pcard__desc">BPA-free sport bottle, leak-proof.</div>
+    <div class="pcard__foot"><span class="pcard__price">$30</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari hardcover journal hardcover journal, premium lined pages. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/yari-sunglasses.jpg" alt="YARI Hardcover Journal" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Hardcover Journal</div>
+    <div class="pcard__desc">Hardcover journal, premium lined pages.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari phone case drop-proof phone case, clean yari design. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Phone Case</span><img src="merch-images/yari-scarf.jpg" alt="YARI Phone Case" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Phone Case</div>
+    <div class="pcard__desc">Drop-proof phone case, clean YARI design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari sunglasses uv400 polarized, style and protection. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Sunglasses</span><img src="merch-images/yari-sticker-pack.jpg" alt="YARI Sunglasses" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Sunglasses</div>
+    <div class="pcard__desc">UV400 polarized, style and protection.</div>
+    <div class="pcard__foot"><span class="pcard__price">$48</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari duffle bag durable duffle for every hustle. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Duffle Bag</span><img src="merch-images/yari-desk-mat.jpg" alt="YARI Duffle Bag" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Duffle Bag</div>
+    <div class="pcard__desc">Durable duffle for every hustle.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari statement tee bold statement tee, graphic print. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/yari-tablet.jpg" alt="YARI Statement Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Statement Tee</div>
+    <div class="pcard__desc">Bold statement tee, graphic print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari crew socks premium crew socks, logo knit-in. accessories yari">
+  <div class="pcard__media"><span class="pcard__cat">Socks</span><img src="merch-images/yari-slides-black.jpg" alt="YARI Crew Socks" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Accessories</span></div>
+    <div class="pcard__name">YARI Crew Socks</div>
+    <div class="pcard__desc">Premium crew socks, logo knit-in.</div>
+    <div class="pcard__foot"><span class="pcard__price">$18</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari oversized hoodie relaxed oversized fit, premium fleece. clothing yari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/yari-shield-case.jpg" alt="YARI Oversized Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Clothing</span></div>
+    <div class="pcard__name">YARI Oversized Hoodie</div>
+    <div class="pcard__desc">Relaxed oversized fit, premium fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="YARI" data-search="yari backpack spacious branded backpack, everyday carry. bags yari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/yari-poster.jpg" alt="YARI Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>YARI</span><span>Bags</span></div>
+    <div class="pcard__name">YARI Backpack</div>
+    <div class="pcard__desc">Spacious branded backpack, everyday carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article></div>
+</section>
+<section class="brand-sec" data-brand-section="AARI">
+  <div class="brand-head">
+    <img src="assets/aari-logo.jpeg" alt="AARI" class="logo-badge" style="width:60px;height:60px;">
+    <div class="brand-head__txt"><div class="brand-head__eyebrow">Adult Advancement &amp; Reinvestment Initiative</div><div class="brand-head__name">AARI</div></div>
+    <span class="brand-head__count">50 items</span>
+  </div>
+  <div class="pgrid"><article class="pcard" data-brand="AARI" data-search="aari snapback cap adjustable snapback, embroidered aari mark. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aari-uplift-hoodie.jpg" alt="AARI Snapback Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Snapback Cap</div>
+    <div class="pcard__desc">Adjustable snapback, embroidered AARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic hoodie premium classic hoodie, aari emblem. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aari-hoodie-turquoise.jpg" alt="AARI Classic Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Classic Hoodie</div>
+    <div class="pcard__desc">Premium classic hoodie, AARI emblem.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari tote bag heavy-canvas tote, carry your mission everywhere. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Tote Bag</span><img src="merch-images/aari-hoodie-white.jpg" alt="AARI Tote Bag" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Tote Bag</div>
+    <div class="pcard__desc">Heavy-canvas tote, carry your mission everywhere.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari jogger pants athletic jogger pants, all-day comfort. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aari-rosegold-hoodie.jpg" alt="AARI Jogger Pants" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Jogger Pants</div>
+    <div class="pcard__desc">Athletic jogger pants, all-day comfort.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari bucket hat relaxed bucket hat, statement wear. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Bucket Hat</span><img src="merch-images/aari-bold-tee.jpg" alt="AARI Bucket Hat" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Bucket Hat</div>
+    <div class="pcard__desc">Relaxed bucket hat, statement wear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari premium hoodie premium fleece hoodie, aari signature. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aari-unity-tee.jpg" alt="AARI Premium Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Premium Hoodie</div>
+    <div class="pcard__desc">Premium fleece hoodie, AARI signature.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari essential tee essential everyday tee, soft cotton. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-tee-green.jpg" alt="AARI Essential Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Essential Tee</div>
+    <div class="pcard__desc">Essential everyday tee, soft cotton.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari signature tote signature canvas tote, carry your purpose. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Tote Bag</span><img src="merch-images/aari-rosegold-tee.jpg" alt="AARI Signature Tote" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Signature Tote</div>
+    <div class="pcard__desc">Signature canvas tote, carry your purpose.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari mouse pad extended mouse pad, desk-ready. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Desk Mat</span><img src="merch-images/aari-crewneck-multi.jpg" alt="AARI Mouse Pad" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Mouse Pad</div>
+    <div class="pcard__desc">Extended mouse pad, desk-ready.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari crewneck sweatshirt mid-weight crewneck sweatshirt, aari mark. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aari-crewneck-black.jpg" alt="AARI Crewneck Sweatshirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Crewneck Sweatshirt</div>
+    <div class="pcard__desc">Mid-weight crewneck sweatshirt, AARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari sport hoodie sport-fit hoodie, performance fleece. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aari-rosegold-crewneck.jpg" alt="AARI Sport Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Sport Hoodie</div>
+    <div class="pcard__desc">Sport-fit hoodie, performance fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic sunglasses uv400 polarized, style and protection. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Sunglasses</span><img src="merch-images/aari-stride-joggers.jpg" alt="AARI Classic Sunglasses" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Classic Sunglasses</div>
+    <div class="pcard__desc">UV400 polarized, style and protection.</div>
+    <div class="pcard__foot"><span class="pcard__price">$48</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari logo keychain enamel keychain, carry the aari brand. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Keychain</span><img src="merch-images/aari-joggers-gray.jpg" alt="AARI Logo Keychain" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Logo Keychain</div>
+    <div class="pcard__desc">Enamel keychain, carry the AARI brand.</div>
+    <div class="pcard__foot"><span class="pcard__price">$12</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic mug 11oz ceramic mug, start every morning right. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aari-rosegold-joggers.jpg" alt="AARI Classic Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Classic Mug</div>
+    <div class="pcard__desc">11oz ceramic mug, start every morning right.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari sweatpants comfortable sweatpants, relaxed fit. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aari-jacket.jpg" alt="AARI Sweatpants" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Sweatpants</div>
+    <div class="pcard__desc">Comfortable sweatpants, relaxed fit.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari baseball cap structured baseball cap, embroidered logo. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aari-shorts-navy.jpg" alt="AARI Baseball Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Baseball Cap</div>
+    <div class="pcard__desc">Structured baseball cap, embroidered logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari crew socks premium crew socks, logo knit-in. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Socks</span><img src="merch-images/aari-signature-cap.jpg" alt="AARI Crew Socks" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Crew Socks</div>
+    <div class="pcard__desc">Premium crew socks, logo knit-in.</div>
+    <div class="pcard__foot"><span class="pcard__price">$18</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari signature mug signature aari mug, 11oz ceramic. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aari-cap-white.jpg" alt="AARI Signature Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Signature Mug</div>
+    <div class="pcard__desc">Signature AARI mug, 11oz ceramic.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari folded tee classic folded tee, soft cotton finish. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-rosegold-cap.jpg" alt="AARI Folded Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Folded Tee</div>
+    <div class="pcard__desc">Classic folded tee, soft cotton finish.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari backpack carry everything you need to advance. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aari-beanie-color.jpg" alt="AARI Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Backpack</div>
+    <div class="pcard__desc">Carry everything you need to advance.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic cap classic structured cap, aari emblem. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aari-bucket-hat-multi.jpg" alt="AARI Classic Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Classic Cap</div>
+    <div class="pcard__desc">Classic structured cap, AARI emblem.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari wrist watch minimalist timepiece, aari dial. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Watch</span><img src="merch-images/aari-visor.jpg" alt="AARI Wrist Watch" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Wrist Watch</div>
+    <div class="pcard__desc">Minimalist timepiece, AARI dial.</div>
+    <div class="pcard__foot"><span class="pcard__price">$78</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari studio mug studio ceramic mug, 11oz. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aari-black-backpack.jpg" alt="AARI Studio Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Studio Mug</div>
+    <div class="pcard__desc">Studio ceramic mug, 11oz.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari black cap clean black cap, bold aari logo. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aari-rosegold-backpack.jpg" alt="AARI Black Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Black Cap</div>
+    <div class="pcard__desc">Clean black cap, bold AARI logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari pop socket pop socket with branded aari design. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Phone Grip</span><img src="merch-images/aari-pack-black.jpg" alt="AARI Pop Socket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Pop Socket</div>
+    <div class="pcard__desc">Pop socket with branded AARI design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari varsity jacket premium varsity jacket, aari edition. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Jacket</span><img src="merch-images/aari-impact-tote.jpg" alt="AARI Varsity Jacket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Varsity Jacket</div>
+    <div class="pcard__desc">Premium varsity jacket, AARI edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$98</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari insulated tumbler wide-mouth insulated tumbler, 20oz. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Tumbler</span><img src="merch-images/aari-tote-navy.jpg" alt="AARI Insulated Tumbler" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Insulated Tumbler</div>
+    <div class="pcard__desc">Wide-mouth insulated tumbler, 20oz.</div>
+    <div class="pcard__foot"><span class="pcard__price">$28</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari signature scarf soft woven scarf, winter essential. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Scarf</span><img src="merch-images/aari-rosegold-tote.jpg" alt="AARI Signature Scarf" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Signature Scarf</div>
+    <div class="pcard__desc">Soft woven scarf, winter essential.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari headband stretch headband, logo detail. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Headband</span><img src="merch-images/aari-fanny-pack-multi.jpg" alt="AARI Headband" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Headband</div>
+    <div class="pcard__desc">Stretch headband, logo detail.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic snapback adjustable snapback, embroidered aari mark. headwear aari">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aari-venture-pack.jpg" alt="AARI Classic Snapback" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Headwear</span></div>
+    <div class="pcard__name">AARI Classic Snapback</div>
+    <div class="pcard__desc">Adjustable snapback, embroidered AARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari notebook lay-flat planner with lined pages. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/aari-black-mug.jpg" alt="AARI Notebook" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Notebook</div>
+    <div class="pcard__desc">Lay-flat planner with lined pages.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic crewneck classic crewneck sweatshirt, aari mark. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aari-community-mug.jpg" alt="AARI Classic Crewneck" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Classic Crewneck</div>
+    <div class="pcard__desc">Classic crewneck sweatshirt, AARI mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari black tee classic black tee, aari logo. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-rosegold-mug.jpg" alt="AARI Black Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Black Tee</div>
+    <div class="pcard__desc">Classic black tee, AARI logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari white tee clean white tee, everyday essential. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-tumbler.jpg" alt="AARI White Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI White Tee</div>
+    <div class="pcard__desc">Clean white tee, everyday essential.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari windbreaker jacket lightweight windbreaker, bold aari style. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Windbreaker</span><img src="merch-images/aari-water-bottle.jpg" alt="AARI Windbreaker Jacket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Windbreaker Jacket</div>
+    <div class="pcard__desc">Lightweight windbreaker, bold AARI style.</div>
+    <div class="pcard__foot"><span class="pcard__price">$78</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari hardcover notebook hardcover notebook, premium lined pages. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/aari-laptop-sleeve.jpg" alt="AARI Hardcover Notebook" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Hardcover Notebook</div>
+    <div class="pcard__desc">Hardcover notebook, premium lined pages.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari classic backpack classic backpack, everyday carry. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aari-notebook.jpg" alt="AARI Classic Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Classic Backpack</div>
+    <div class="pcard__desc">Classic backpack, everyday carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari black graphic tee graphic black tee, bold statement print. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-black-wallet.jpg" alt="AARI Black Graphic Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Black Graphic Tee</div>
+    <div class="pcard__desc">Graphic black tee, bold statement print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari ballpoint pens branded ballpoint pens, smooth write. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Stationery</span><img src="merch-images/aari-black-notebook.jpg" alt="AARI Ballpoint Pens" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Ballpoint Pens</div>
+    <div class="pcard__desc">Branded ballpoint pens, smooth write.</div>
+    <div class="pcard__foot"><span class="pcard__price">$12</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari sticker sheet assorted vinyl stickers, show your aari pride. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Sticker Pack</span><img src="merch-images/aari-socks.jpg" alt="AARI Sticker Sheet" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Sticker Sheet</div>
+    <div class="pcard__desc">Assorted vinyl stickers, show your AARI pride.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari poster high-quality branding print, 18x24 inches. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Poster</span><img src="merch-images/aari-phone-grip.jpg" alt="AARI Poster" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Poster</div>
+    <div class="pcard__desc">High-quality branding print, 18x24 inches.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari logo print logo variations sheet, premium print. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Poster</span><img src="merch-images/aari-wireless-charger.jpg" alt="AARI Logo Print" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Logo Print</div>
+    <div class="pcard__desc">Logo variations sheet, premium print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari laptop sleeve slim padded sleeve with pocket, 15 inch. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Laptop Sleeve</span><img src="merch-images/aari-keychain.jpg" alt="AARI Laptop Sleeve" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Laptop Sleeve</div>
+    <div class="pcard__desc">Slim padded sleeve with pocket, 15 inch.</div>
+    <div class="pcard__foot"><span class="pcard__price">$44</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari water bottle hydration built for the long haul. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Water Bottle</span><img src="merch-images/aari-watch.jpg" alt="AARI Water Bottle" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Water Bottle</div>
+    <div class="pcard__desc">Hydration built for the long haul.</div>
+    <div class="pcard__foot"><span class="pcard__price">$30</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari tablet case custom-fit tablet case, branded design. accessories aari">
+  <div class="pcard__media"><span class="pcard__cat">Tablet Cover</span><img src="merch-images/aari-sunglasses.jpg" alt="AARI Tablet Case" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Accessories</span></div>
+    <div class="pcard__name">AARI Tablet Case</div>
+    <div class="pcard__desc">Custom-fit tablet case, branded design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$44</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari athletic shorts athletic shorts, all-day comfort. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Shorts</span><img src="merch-images/aari-scarf.jpg" alt="AARI Athletic Shorts" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Athletic Shorts</div>
+    <div class="pcard__desc">Athletic shorts, all-day comfort.</div>
+    <div class="pcard__foot"><span class="pcard__price">$42</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari jogger sweatpants relaxed jogger sweatpants, soft fleece. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aari-sticker-pack.jpg" alt="AARI Jogger Sweatpants" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Jogger Sweatpants</div>
+    <div class="pcard__desc">Relaxed jogger sweatpants, soft fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari fanny pack hands-free waist bag, everyday carry. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Fanny Pack</span><img src="merch-images/aari-desk-mat.jpg" alt="AARI Fanny Pack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Fanny Pack</div>
+    <div class="pcard__desc">Hands-free waist bag, everyday carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari green tee fresh green tee, aari logo. clothing aari">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aari-tablet.jpg" alt="AARI Green Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Clothing</span></div>
+    <div class="pcard__name">AARI Green Tee</div>
+    <div class="pcard__desc">Fresh green tee, AARI logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AARI" data-search="aari premium backpack premium backpack, rugged build. bags aari">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aari-poster.jpg" alt="AARI Premium Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AARI</span><span>Bags</span></div>
+    <div class="pcard__name">AARI Premium Backpack</div>
+    <div class="pcard__desc">Premium backpack, rugged build.</div>
+    <div class="pcard__foot"><span class="pcard__price">$62</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article></div>
+</section>
+<section class="brand-sec" data-brand-section="AIG">
+  <div class="brand-head">
+    <img src="assets/aigs-header-logo.jpeg" alt="AI Global" class="logo-badge" style="width:60px;height:60px;">
+    <div class="brand-head__txt"><div class="brand-head__eyebrow">AI Global Solution</div><div class="brand-head__name">AI Global</div></div>
+    <span class="brand-head__count">56 items</span>
+  </div>
+  <div class="pgrid"><article class="pcard" data-brand="AIG" data-search="aig phone case drop-proof phone case, aig design. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Phone Case</span><img src="merch-images/aig-neural-hoodie.jpg" alt="AIG Phone Case" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Phone Case</div>
+    <div class="pcard__desc">Drop-proof phone case, AIG design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig sticker sheet assorted vinyl stickers, rep the brand. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Sticker Pack</span><img src="merch-images/aig-solutions-hoodie.jpg" alt="AIG Sticker Sheet" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Sticker Sheet</div>
+    <div class="pcard__desc">Assorted vinyl stickers, rep the brand.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig zip-up jacket track jacket, zip-up, aig logo. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Jacket</span><img src="merch-images/aig-hoodie-white.jpg" alt="AIG Zip-up Jacket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Zip-up Jacket</div>
+    <div class="pcard__desc">Track jacket, zip-up, AIG logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$88</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig white hoodie clean white hoodie, aig emblem. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aig-hoodie-olive.jpg" alt="AIG White Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG White Hoodie</div>
+    <div class="pcard__desc">Clean white hoodie, AIG emblem.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig sweatpants comfortable sweatpants, relaxed fit. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aig-rosegold-hoodie.jpg" alt="AIG Sweatpants" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Sweatpants</div>
+    <div class="pcard__desc">Comfortable sweatpants, relaxed fit.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig bucket hat relaxed bucket hat, all-season wear. headwear aig">
+  <div class="pcard__media"><span class="pcard__cat">Bucket Hat</span><img src="merch-images/aig-bomber-navy.jpg" alt="AIG Bucket Hat" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Headwear</span></div>
+    <div class="pcard__name">AIG Bucket Hat</div>
+    <div class="pcard__desc">Relaxed bucket hat, all-season wear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig crewneck sweatshirt mid-weight crewneck sweatshirt, aig mark. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aig-core-tee-white.jpg" alt="AIG Crewneck Sweatshirt" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Crewneck Sweatshirt</div>
+    <div class="pcard__desc">Mid-weight crewneck sweatshirt, AIG mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig white tee clean white tee, aig emblem. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aig-circuit-tee.jpg" alt="AIG White Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG White Tee</div>
+    <div class="pcard__desc">Clean white tee, AIG emblem.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig tumbler double-wall stainless, 20oz capacity. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Tumbler</span><img src="merch-images/aig-tee-silver.jpg" alt="AIG Tumbler" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Tumbler</div>
+    <div class="pcard__desc">Double-wall stainless, 20oz capacity.</div>
+    <div class="pcard__foot"><span class="pcard__price">$28</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig tote bag heavy-duty canvas tote, carry big ideas. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Tote Bag</span><img src="merch-images/aig-rosegold-tee.jpg" alt="AIG Tote Bag" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Tote Bag</div>
+    <div class="pcard__desc">Heavy-duty canvas tote, carry big ideas.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig light blue crewneck light blue crewneck sweatshirt, aig mark. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aig-crewneck-navy.jpg" alt="AIG Light Blue Crewneck" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Light Blue Crewneck</div>
+    <div class="pcard__desc">Light blue crewneck sweatshirt, AIG mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy crewneck navy blue crewneck sweatshirt, aig mark. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aig-crewneck-black.jpg" alt="AIG Navy Crewneck" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Navy Crewneck</div>
+    <div class="pcard__desc">Navy blue crewneck sweatshirt, AIG mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig crossbody bag sleek crossbody for daily carry. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Crossbody</span><img src="merch-images/aig-crewneck-sky-blue.jpg" alt="AIG Crossbody Bag" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Crossbody Bag</div>
+    <div class="pcard__desc">Sleek crossbody for daily carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$52</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black hoodie core black hoodie, mid-weight fleece. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aig-rosegold-crewneck.jpg" alt="AIG Black Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Black Hoodie</div>
+    <div class="pcard__desc">Core black hoodie, mid-weight fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black joggers black tapered joggers, all-day wear. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aig-joggers-navy.jpg" alt="AIG Black Joggers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Black Joggers</div>
+    <div class="pcard__desc">Black tapered joggers, all-day wear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig grey joggers grey technical joggers, athletic fit. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aig-joggers-onyx.jpg" alt="AIG Grey Joggers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Grey Joggers</div>
+    <div class="pcard__desc">Grey technical joggers, athletic fit.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig keychain enamel pin keychain, carry the brand. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Keychain</span><img src="merch-images/aig-joggers-steel.jpg" alt="AIG Keychain" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Keychain</div>
+    <div class="pcard__desc">Enamel pin keychain, carry the brand.</div>
+    <div class="pcard__foot"><span class="pcard__price">$12</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black mug matte black 11oz ceramic. think deep. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aig-rosegold-joggers.jpg" alt="AIG Black Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Black Mug</div>
+    <div class="pcard__desc">Matte black 11oz ceramic. Think deep.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy joggers navy tapered joggers, premium feel. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Joggers</span><img src="merch-images/aig-jacket.jpg" alt="AIG Navy Joggers" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Navy Joggers</div>
+    <div class="pcard__desc">Navy tapered joggers, premium feel.</div>
+    <div class="pcard__foot"><span class="pcard__price">$56</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig laptop sleeve padded sleeve, fits up to 15 inch. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Laptop Sleeve</span><img src="merch-images/aig-shorts-black.jpg" alt="AIG Laptop Sleeve" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Laptop Sleeve</div>
+    <div class="pcard__desc">Padded sleeve, fits up to 15 inch.</div>
+    <div class="pcard__foot"><span class="pcard__price">$44</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy backpack spacious navy backpack, laptop-ready. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-tech-cap.jpg" alt="AIG Navy Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Navy Backpack</div>
+    <div class="pcard__desc">Spacious navy backpack, laptop-ready.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black tee core black tee, aig emblem. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aig-cap-white.jpg" alt="AIG Black Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Black Tee</div>
+    <div class="pcard__desc">Core black tee, AIG emblem.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig crew socks premium crew socks, logo knit-in. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Socks</span><img src="merch-images/aig-snapback-chrome.jpg" alt="AIG Crew Socks" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Crew Socks</div>
+    <div class="pcard__desc">Premium crew socks, logo knit-in.</div>
+    <div class="pcard__foot"><span class="pcard__price">$18</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black backpack sleek black backpack, everyday carry. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-3d-cap.jpg" alt="AIG Black Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Black Backpack</div>
+    <div class="pcard__desc">Sleek black backpack, everyday carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig classic crewneck classic crewneck, aig signature. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Crewneck</span><img src="merch-images/aig-rosegold-cap.jpg" alt="AIG Classic Crewneck" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Classic Crewneck</div>
+    <div class="pcard__desc">Classic crewneck, AIG signature.</div>
+    <div class="pcard__foot"><span class="pcard__price">$58</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig leather backpack premium leather backpack, executive style. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-beanie-navy.jpg" alt="AIG Leather Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Leather Backpack</div>
+    <div class="pcard__desc">Premium leather backpack, executive style.</div>
+    <div class="pcard__foot"><span class="pcard__price">$72</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig classic tote canvas tote, carry your mission everywhere. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Tote Bag</span><img src="merch-images/aig-bucket-hat-navy.jpg" alt="AIG Classic Tote" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Classic Tote</div>
+    <div class="pcard__desc">Canvas tote, carry your mission everywhere.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig smartwatch smart timepiece, aig edition. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Watch</span><img src="merch-images/aig-visor.jpg" alt="AIG Smartwatch" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Smartwatch</div>
+    <div class="pcard__desc">Smart timepiece, AIG edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$88</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig classic black mug 11oz ceramic mug. fuel the focus. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aig-black-backpack.jpg" alt="AIG Classic Black Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Classic Black Mug</div>
+    <div class="pcard__desc">11oz ceramic mug. Fuel the focus.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig grey tee grey everyday tee, soft cotton. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aig-tech-pack.jpg" alt="AIG Grey Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Grey Tee</div>
+    <div class="pcard__desc">Grey everyday tee, soft cotton.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig phone grip pop grip with aig branded design. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Phone Grip</span><img src="merch-images/aig-pack-olive.jpg" alt="AIG Phone Grip" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Phone Grip</div>
+    <div class="pcard__desc">Pop grip with AIG branded design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$16</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig baseball cap structured baseball cap, embroidered logo. headwear aig">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aig-rosegold-backpack.jpg" alt="AIG Baseball Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Headwear</span></div>
+    <div class="pcard__name">AIG Baseball Cap</div>
+    <div class="pcard__desc">Structured baseball cap, embroidered logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig white baseball cap clean white baseball cap, aig mark. headwear aig">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aig-canvas-tote.jpg" alt="AIG White Baseball Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Headwear</span></div>
+    <div class="pcard__name">AIG White Baseball Cap</div>
+    <div class="pcard__desc">Clean white baseball cap, AIG mark.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig knit scarf soft knit scarf, winter essential. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Scarf</span><img src="merch-images/aig-rosegold-tote.jpg" alt="AIG Knit Scarf" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Knit Scarf</div>
+    <div class="pcard__desc">Soft knit scarf, winter essential.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig desk mat extended desk mat, large format. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Desk Mat</span><img src="merch-images/aig-crossbody-steel.jpg" alt="AIG Desk Mat" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Desk Mat</div>
+    <div class="pcard__desc">Extended desk mat, large format.</div>
+    <div class="pcard__foot"><span class="pcard__price">$38</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig hardcover notebook hardcover dotted-grid notebook, 192 pages. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/aig-black-mug.jpg" alt="AIG Hardcover Notebook" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Hardcover Notebook</div>
+    <div class="pcard__desc">Hardcover dotted-grid notebook, 192 pages.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig sunglasses uv400 polarized, style and protection. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Sunglasses</span><img src="merch-images/aig-studio-mug.jpg" alt="AIG Sunglasses" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Sunglasses</div>
+    <div class="pcard__desc">UV400 polarized, style and protection.</div>
+    <div class="pcard__foot"><span class="pcard__price">$48</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black graphic tee black graphic tee, bold statement print. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">T-Shirt</span><img src="merch-images/aig-rosegold-mug.jpg" alt="AIG Black Graphic Tee" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Black Graphic Tee</div>
+    <div class="pcard__desc">Black graphic tee, bold statement print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$34</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy pack navy backpack, mission-ready. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-tumbler.jpg" alt="AIG Navy Pack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Navy Pack</div>
+    <div class="pcard__desc">Navy backpack, mission-ready.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig wireless charger 10w wireless charger, brand-forward. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Wireless Charger</span><img src="merch-images/aig-water-bottle.jpg" alt="AIG Wireless Charger" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Wireless Charger</div>
+    <div class="pcard__desc">10W wireless charger, brand-forward.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig black hoodie premium premium black hoodie, heavyweight fleece. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aig-laptop-sleeve.jpg" alt="AIG Black Hoodie Premium" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Black Hoodie Premium</div>
+    <div class="pcard__desc">Premium black hoodie, heavyweight fleece.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig silver snapback silver snapback, statement headwear. headwear aig">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aig-sleeve-burgundy.jpg" alt="AIG Silver Snapback" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Headwear</span></div>
+    <div class="pcard__name">AIG Silver Snapback</div>
+    <div class="pcard__desc">Silver snapback, statement headwear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$36</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig olive backpack olive green backpack, premium build. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-notebook.jpg" alt="AIG Olive Backpack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Olive Backpack</div>
+    <div class="pcard__desc">Olive green backpack, premium build.</div>
+    <div class="pcard__foot"><span class="pcard__price">$62</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig bomber jacket premium bomber jacket, aig edition. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Bomber</span><img src="merch-images/aig-black-wallet.jpg" alt="AIG Bomber Jacket" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Bomber Jacket</div>
+    <div class="pcard__desc">Premium bomber jacket, AIG edition.</div>
+    <div class="pcard__foot"><span class="pcard__price">$98</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy hoodie navy hoodie, signature aig cut. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aig-socks.jpg" alt="AIG Navy Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Navy Hoodie</div>
+    <div class="pcard__desc">Navy hoodie, signature AIG cut.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig framed poster framed wall art, premium print. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Poster</span><img src="merch-images/aig-phone-grip.jpg" alt="AIG Framed Poster" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Framed Poster</div>
+    <div class="pcard__desc">Framed wall art, premium print.</div>
+    <div class="pcard__foot"><span class="pcard__price">$28</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig premium notebook premium hardcover notebook, lay-flat. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Notebook</span><img src="merch-images/aig-neural-phone-case.jpg" alt="AIG Premium Notebook" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Premium Notebook</div>
+    <div class="pcard__desc">Premium hardcover notebook, lay-flat.</div>
+    <div class="pcard__foot"><span class="pcard__price">$22</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy daypack navy daypack, compact and ready. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-wireless-charger.jpg" alt="AIG Navy Daypack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Navy Daypack</div>
+    <div class="pcard__desc">Navy daypack, compact and ready.</div>
+    <div class="pcard__foot"><span class="pcard__price">$54</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig tech sleeve padded tech sleeve, fits tablet or laptop. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Laptop Sleeve</span><img src="merch-images/aig-keychain.jpg" alt="AIG Tech Sleeve" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Tech Sleeve</div>
+    <div class="pcard__desc">Padded tech sleeve, fits tablet or laptop.</div>
+    <div class="pcard__foot"><span class="pcard__price">$44</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig water bottle 32oz wide-mouth sport bottle, leak-proof. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Water Bottle</span><img src="merch-images/aig-watch.jpg" alt="AIG Water Bottle" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Water Bottle</div>
+    <div class="pcard__desc">32oz wide-mouth sport bottle, leak-proof.</div>
+    <div class="pcard__foot"><span class="pcard__price">$30</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig tablet cover custom-fit tablet cover, branded design. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Tablet Cover</span><img src="merch-images/aig-sunglasses.jpg" alt="AIG Tablet Cover" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Tablet Cover</div>
+    <div class="pcard__desc">Custom-fit tablet cover, branded design.</div>
+    <div class="pcard__foot"><span class="pcard__price">$44</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig athletic shorts athletic shorts, all-day comfort. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Shorts</span><img src="merch-images/aig-scarf.jpg" alt="AIG Athletic Shorts" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Athletic Shorts</div>
+    <div class="pcard__desc">Athletic shorts, all-day comfort.</div>
+    <div class="pcard__foot"><span class="pcard__price">$42</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig blue mug blue glazed ceramic, 11oz. accessories aig">
+  <div class="pcard__media"><span class="pcard__cat">Mug</span><img src="merch-images/aig-sticker-pack.jpg" alt="AIG Blue Mug" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Accessories</span></div>
+    <div class="pcard__name">AIG Blue Mug</div>
+    <div class="pcard__desc">Blue glazed ceramic, 11oz.</div>
+    <div class="pcard__foot"><span class="pcard__price">$24</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig olive hoodie olive colorway hoodie, statement outerwear. clothing aig">
+  <div class="pcard__media"><span class="pcard__cat">Hoodie</span><img src="merch-images/aig-desk-mat.jpg" alt="AIG Olive Hoodie" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Clothing</span></div>
+    <div class="pcard__name">AIG Olive Hoodie</div>
+    <div class="pcard__desc">Olive colorway hoodie, statement outerwear.</div>
+    <div class="pcard__foot"><span class="pcard__price">$68</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig navy baseball cap navy baseball cap, embroidered aig logo. headwear aig">
+  <div class="pcard__media"><span class="pcard__cat">Cap</span><img src="merch-images/aig-tablet.jpg" alt="AIG Navy Baseball Cap" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Headwear</span></div>
+    <div class="pcard__name">AIG Navy Baseball Cap</div>
+    <div class="pcard__desc">Navy baseball cap, embroidered AIG logo.</div>
+    <div class="pcard__foot"><span class="pcard__price">$32</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article>
+<article class="pcard" data-brand="AIG" data-search="aig leather pack leather backpack, executive-grade carry. bags aig">
+  <div class="pcard__media"><span class="pcard__cat">Backpack</span><img src="merch-images/aig-poster.jpg" alt="AIG Leather Pack" loading="lazy"></div>
+  <div class="pcard__body">
+    <div class="pcard__eyebrow"><span>AI Global</span><span>Bags</span></div>
+    <div class="pcard__name">AIG Leather Pack</div>
+    <div class="pcard__desc">Leather backpack, executive-grade carry.</div>
+    <div class="pcard__foot"><span class="pcard__price">$72</span><button class="pcard__add" onclick="aigsAdd(this)"><i class="ph ph-shopping-bag-open"></i>Add</button></div>
+  </div>
+</article></div>
+</section>
+
+      <div class="no-results" id="noResults">No products match your search.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="bg-dots"></div>
+        <span class="tag" style="position:relative;">Shop With Purpose</span>
+        <h2 style="position:relative;">Every order <span class="t-grad-gold">gives back.</span></h2>
+        <p style="position:relative;">Proceeds support cohort scholarships and AI workforce training for underserved communities.</p>
+        <div class="cta-band__row" style="position:relative;">
+          <a href="contact.html" class="btn btn--primary btn--lg"><i class="ph ph-rocket-launch"></i>Enroll Now</a>
+          <a href="opportunity-ai.html" class="btn btn--outline btn--lg">Partner With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="cart-pill" id="cartPill"><i class="ph ph-shopping-bag"></i>Cart · <span id="cartCount">0</span></button>
+  <div class="cart-toast" id="cartToast"><i class="ph ph-check-circle"></i><span>Added to cart</span></div>
+
+  <script>
+    (function(){
+      var cart=0, pill=document.getElementById('cartPill'), count=document.getElementById('cartCount'), toast=document.getElementById('cartToast'), tt;
+      window.aigsAdd=function(){ cart++; count.textContent=cart; pill.classList.add('show'); toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show');},1600); };
+      var chips=[].slice.call(document.querySelectorAll('.fchip'));
+      var search=document.getElementById('storeSearch');
+      var cards=[].slice.call(document.querySelectorAll('.pcard'));
+      var secs=[].slice.call(document.querySelectorAll('.brand-sec'));
+      var noRes=document.getElementById('noResults');
+      var brand='All';
+      function apply(){
+        var q=(search.value||'').trim().toLowerCase(); var any=false;
+        cards.forEach(function(c){
+          var ok=(brand==='All'||c.getAttribute('data-brand')===brand) && (!q||c.getAttribute('data-search').indexOf(q)>-1);
+          c.classList.toggle('hidden',!ok); if(ok)any=true;
+        });
+        secs.forEach(function(s){ var vis=s.querySelectorAll('.pcard:not(.hidden)').length; s.style.display=vis?'':'none'; });
+        noRes.style.display=any?'none':'block';
+      }
+      chips.forEach(function(ch){ ch.addEventListener('click',function(){ chips.forEach(function(x){x.classList.remove('active');}); ch.classList.add('active'); brand=ch.getAttribute('data-filter'); apply(); }); });
+      search.addEventListener('input',apply);
+    })();
+  </script>
+  <script src="site-dark.js" defer></script>
+</body>
+</html>

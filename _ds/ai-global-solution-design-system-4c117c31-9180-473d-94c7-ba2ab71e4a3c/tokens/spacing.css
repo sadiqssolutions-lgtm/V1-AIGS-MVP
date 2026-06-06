@@ -1,0 +1,96 @@
+/* ============================================================
+   AI GLOBAL SOLUTION — SPACE, RADII, SHADOWS, GLOW, MOTION
+   ============================================================ */
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Layout */
+  --container:      1240px;
+  --container-wide: 1320px;
+  --gutter:         clamp(20px, 4vw, 28px); /* @kind spacing */
+  --section-y:      clamp(56px, 8vw, 96px); /* @kind spacing */
+
+  /* ---- Radii ---- */
+  --radius-xs:  6px;   /* tags, small buttons */
+  --radius-sm:  10px;  /* inputs, icon tiles */
+  --radius:     12px;  /* buttons, default */
+  --radius-lg:  20px;  /* cards */
+  --radius-xl:  28px;  /* feature panels, pricing */
+  --radius-pill: 999px;
+
+  /* ---- Elevation (shadows on dark) ---- */
+  --shadow-sm:   0 4px 16px rgba(0,0,0,0.30);
+  --shadow:      0 12px 40px rgba(0,0,0,0.35);
+  --shadow-lg:   0 24px 60px rgba(0,0,0,0.50);
+  --shadow-xl:   0 32px 80px rgba(0,0,0,0.60);
+
+  /* ---- Glow (the brand's signature light) ---- */
+  --glow-gold:   0 8px 28px rgba(232,160,32,0.40);
+  --glow-teal:   0 8px 28px rgba(0,201,167,0.35);
+  --glow-blue:   0 8px 28px rgba(27,110,243,0.40);
+  --glow-violet: 0 8px 28px rgba(124,58,237,0.40);
+  /* card lift ring — pairs a shadow with a faint brand edge */
+  --ring-gold:   0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(232,160,32,0.12);
+  --ring-teal:   0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,201,167,0.15);
+
+  /* ---- Motion ---- */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);   /* @kind other */
+  --ease-soft:  cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --dur-fast:   0.18s; /* @kind other */
+  --dur:        0.25s; /* @kind other */
+  --dur-slow:   0.45s; /* @kind other */
+}
+
+/* ---- Layout helpers ---- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section { padding: var(--section-y) 0; }
+
+/* ---- Glassmorphism surface — the core card recipe ---- */
+.glass {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---- Gradient hairline border (mask trick) ---- */
+.grad-border {
+  position: relative;
+}
+.grad-border::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0,201,167,0.25), rgba(27,110,243,0.12), transparent, rgba(232,160,32,0.14));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  padding: 1px; pointer-events: none;
+}
+
+/* ---- Hairline divider ---- */
+.divider {
+  height: 1px; border: 0;
+  background: linear-gradient(90deg, transparent, var(--hairline), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

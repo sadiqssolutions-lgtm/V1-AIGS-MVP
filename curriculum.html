@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum | AI Global Solution</title>
+  <meta name="description" content="A 16-week, cohort-based curriculum that builds real, job-ready ability — foundations, core skills, capstone and career launch, with stackable certifications." />
+  <link rel="icon" type="image/png" href="assets/aigs-header-logo.jpeg" />
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="aigs-dark.css" />
+  <style>
+    /* week timeline */
+    .wk-row{display:grid;grid-template-columns:110px 1fr;gap:0;background:rgba(255,255,255,.025);border-radius:14px;overflow:hidden;margin-bottom:10px;}
+    .wk-label{padding:18px 12px;display:flex;align-items:center;justify-content:center;text-align:center;border-right:1px solid rgba(255,255,255,.07);}
+    .wk-label span{font-family:var(--font-display);font-size:10px;font-weight:900;letter-spacing:.08em;}
+    .wk-body{padding:16px 22px;}
+    .wk-body h4{font-size:14px;color:#fff;font-weight:700;margin-bottom:4px;}
+    .wk-body p{font-size:13px;color:var(--ink-55);line-height:1.6;}
+    /* domains */
+    .dom-row{display:grid;grid-template-columns:56px 1fr;gap:0;border-radius:14px;overflow:hidden;margin-bottom:14px;}
+    .dom-id{display:flex;align-items:center;justify-content:center;padding:10px 0;}
+    .dom-id span{font-family:var(--font-display);font-size:10px;font-weight:900;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em;}
+    .dom-body{padding:20px 24px;}
+    .dom-body h3{font-size:16px;margin-bottom:8px;}
+    .dom-body p{font-size:14px;color:var(--ink-75);line-height:1.7;}
+    /* cert badges */
+    .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:0 auto;}
+    .cert-card{background:var(--glass-1);border:1.5px solid var(--gold-200);border-radius:var(--radius-lg);padding:22px 16px;text-align:center;}
+    .cert-card .badge{font-family:var(--font-display);font-size:13px;font-weight:900;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+    .cert-card h5{font-size:13px;color:#fff;font-weight:600;line-height:1.4;margin-bottom:4px;}
+    .cert-card p{font-size:11.5px;color:var(--ink-40);}
+    /* course fee cards */
+    .fee-card{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--glass-2);border:1.5px solid var(--gold-200);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:12px;}
+    .fee-card .dur{font-family:var(--font-display);font-size:10px;color:var(--ink-40);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+    .fee-card h3{font-size:16px;color:#fff;margin-bottom:6px;}
+    .fee-card p{font-size:13.5px;color:var(--ink-55);line-height:1.6;}
+    .fee-price{font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--gold-bright);white-space:nowrap;text-align:right;}
+    .fee-price small{display:block;font-size:11px;color:var(--ink-40);font-weight:400;margin-top:2px;}
+    /* sub cards */
+    .sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .sub-card{background:var(--glass-2);border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:28px 24px;text-align:center;}
+    .sub-card h3{font-size:17px;color:#fff;margin-bottom:8px;}
+    .sub-card .price{font-family:var(--font-display);font-size:30px;font-weight:900;color:var(--gold-bright);margin:12px 0;}
+    .sub-card p{font-size:13.5px;color:var(--ink-55);line-height:1.6;}
+    @media(max-width:760px){.cert-grid{grid-template-columns:repeat(2,1fr);}.fee-card{grid-template-columns:1fr;}.sub-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <header class="phero phero--center">
+    <div class="bg-dots"></div>
+    <div class="bg-word">LEARN</div>
+    <div class="container">
+      <span class="tag"><span class="dot"></span>The Curriculum</span>
+      <h1>A curriculum that builds <span class="t-grad-gold">real ability.</span></h1>
+      <p class="lead">Sixteen weeks of cohort-based, project-driven learning — structured so every participant finishes with a portfolio, a credential and a clear next step.</p>
+    </div>
+  </header>
+
+  <!-- PHASES -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="tag">16-Week Journey</span><h2>Four phases, <span class="t-grad-gold">one outcome.</span></h2></div>
+      <div class="grid g-2">
+        <div class="card card--bar bar-gold reveal"><div class="step-num">01</div><div class="eyebrow" style="margin-bottom:6px;">Weeks 1–3</div><h3 style="margin-bottom:10px;">Foundations</h3><p style="font-size:14.5px;color:var(--ink-55);">Digital literacy, AI fundamentals, responsible-AI practice and the everyday tools of the modern workplace. No prior experience required.</p></div>
+        <div class="card card--bar bar-blue reveal d1"><div class="step-num b">02</div><div class="eyebrow" style="margin-bottom:6px;">Weeks 4–10</div><h3 style="margin-bottom:10px;">Core Skills</h3><p style="font-size:14.5px;color:var(--ink-55);">Deep, hands-on training in your chosen discipline — AI, web, app or marketing — with weekly applied projects and instructor feedback.</p></div>
+        <div class="card card--bar bar-teal reveal d2"><div class="step-num t">03</div><div class="eyebrow" style="margin-bottom:6px;">Weeks 11–14</div><h3 style="margin-bottom:10px;">Capstone &amp; Certification</h3><p style="font-size:14.5px;color:var(--ink-55);">A portfolio-ready capstone project plus structured certification prep — the proof employers want to see.</p></div>
+        <div class="card card--bar bar-violet reveal d3"><div class="step-num v">04</div><div class="eyebrow" style="margin-bottom:6px;">Weeks 15–16</div><h3 style="margin-bottom:10px;">Career Launch</h3><p style="font-size:14.5px;color:var(--ink-55);">Resume and LinkedIn, interview practice, internship matching and connection to the AIGS placement network.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal"><span class="tag tag--teal"><span class="dot"></span>Pathways</span><h2>Tracks for youth <span class="t-grad-teal">and adults.</span></h2></div>
+      <div class="split">
+        <div class="card hov-teal reveal" style="border-top:3px solid var(--teal);">
+          <span class="tag tag--teal" style="margin-bottom:14px;">YARI · Ages 14–21</span>
+          <h3 style="margin-bottom:12px;">School-to-Career</h3>
+          <p style="font-size:14.5px;color:var(--ink-55);margin-bottom:16px;">For participants preparing for internships, first jobs, college or workforce programs.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle"></i>AI readiness &amp; digital skills</li>
+            <li><i class="ph ph-check-circle"></i>Career exposure &amp; leadership</li>
+            <li><i class="ph ph-check-circle"></i>Internship pipeline &amp; college credit pathways</li>
+          </ul>
+        </div>
+        <div class="card reveal d1" style="border-top:3px solid var(--violet);">
+          <span class="tag tag--violet" style="margin-bottom:14px;">AARI · Adults 18+</span>
+          <h3 style="margin-bottom:12px;">Career &amp; Entrepreneurship</h3>
+          <p style="font-size:14.5px;color:var(--ink-55);margin-bottom:16px;">For job seekers, career changers and aspiring entrepreneurs building income pathways.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle" style="color:var(--violet-soft);"></i>AI upskilling &amp; career mobility</li>
+            <li><i class="ph ph-check-circle" style="color:var(--violet-soft);"></i>Business readiness &amp; freelance launch</li>
+            <li><i class="ph ph-check-circle" style="color:var(--violet-soft);"></i>Employer referrals &amp; job placement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUDED -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="tag">What's Included</span><h2>Everything you need <span class="t-grad-gold">to succeed.</span></h2></div>
+      <div class="grid g-3">
+        <div class="card reveal"><div class="itile"><i class="ph ph-chalkboard-teacher"></i></div><h4 style="margin:14px 0 8px;">Live Instruction</h4><p style="font-size:13.5px;color:var(--ink-55);">Instructor-led cohorts with real-time support and feedback.</p></div>
+        <div class="card reveal d1"><div class="itile itile--blue"><i class="ph ph-rocket"></i></div><h4 style="margin:14px 0 8px;">Applied Projects</h4><p style="font-size:13.5px;color:var(--ink-55);">Weekly hands-on work that mirrors real workplace tasks.</p></div>
+        <div class="card reveal d2"><div class="itile itile--teal"><i class="ph ph-folder-open"></i></div><h4 style="margin:14px 0 8px;">Capstone Portfolio</h4><p style="font-size:13.5px;color:var(--ink-55);">A polished portfolio that proves your ability to employers.</p></div>
+        <div class="card reveal"><div class="itile itile--violet"><i class="ph ph-certificate"></i></div><h4 style="margin:14px 0 8px;">Certification Prep</h4><p style="font-size:13.5px;color:var(--ink-55);">Structured prep toward Edureka-, IBM- &amp; Google-aligned credentials.</p></div>
+        <div class="card reveal d1"><div class="itile itile--emerald"><i class="ph ph-user-focus"></i></div><h4 style="margin:14px 0 8px;">Mentorship</h4><p style="font-size:13.5px;color:var(--ink-55);">Guidance and wraparound support that removes barriers.</p></div>
+        <div class="card reveal d2"><div class="itile"><i class="ph ph-briefcase"></i></div><h4 style="margin:14px 0 8px;">Career Services</h4><p style="font-size:13.5px;color:var(--ink-55);">Resume, interview prep, internships and placement support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <span class="tag" style="margin-bottom:16px;">Credentials</span>
+          <h2 style="margin-bottom:16px;">Stackable certifications, <span class="t-grad-gold">recognized everywhere.</span></h2>
+          <p>Learners earn industry-recognized credentials that build on one another — from foundational certificates toward advanced, employer-recognized mastery, powered by Edureka and aligned with IBM and Google pathways.</p>
+        </div>
+        <div class="panel grad-border reveal d1">
+          <ul class="checks">
+            <li><i class="ph ph-certificate"></i>Edureka-certified AI credentials</li>
+            <li><i class="ph ph-certificate"></i>IBM &amp; Google-aligned pathways</li>
+            <li><i class="ph ph-certificate"></i>AIGS workforce certification</li>
+            <li><i class="ph ph-certificate"></i>Stackable, certificate-to-mastery progression</li>
+            <li><i class="ph ph-certificate"></i>WIOA-eligible &amp; fundable</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS EVERY COHORT -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Powered by Edureka</span>
+        <h2>Certifications <span class="t-grad-gold">every cohort earns</span></h2>
+        <p class="lead">All four certifications are industry-recognized and issued upon successful program completion.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card reveal">
+          <div class="badge" style="background:linear-gradient(135deg,#1B6EF3,#4A92FF);color:#fff;">IBM</div>
+          <h5>IBM AI Practitioner</h5>
+          <p>Globally recognized · Fortune 500 accepted</p>
+        </div>
+        <div class="cert-card reveal d1">
+          <div class="badge" style="background:linear-gradient(135deg,#059669,#34D399);color:#fff;">GGL</div>
+          <h5>Google AI &amp; ML Certification</h5>
+          <p>Most employer-recognized U.S. tech credential</p>
+        </div>
+        <div class="cert-card reveal d2">
+          <div class="badge" style="background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:#1a1206;">GEN</div>
+          <h5>Generative AI Certificate</h5>
+          <p>Highest demand skill 2025–2026</p>
+        </div>
+        <div class="cert-card reveal d3">
+          <div class="badge" style="background:linear-gradient(135deg,var(--violet),var(--violet-bright));color:#fff;">AGT</div>
+          <h5>Agentic AI Certificate</h5>
+          <p>Cutting edge — before most universities</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK-BY-WEEK TIMELINE -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag tag--blue">Week by Week</span>
+        <h2>16-Week <span class="t-grad-blue">program timeline</span></h2>
+        <p class="lead">Each two-week block builds on the last — from orientation all the way to graduation and workforce handoff.</p>
+      </div>
+      <div style="max-width:900px;margin:0 auto;">
+        <div class="wk-row reveal" style="border:1.5px solid rgba(232,160,32,.2);">
+          <div class="wk-label" style="background:rgba(232,160,32,.08);"><span style="color:var(--gold-bright);">WKS 1–2</span></div>
+          <div class="wk-body"><h4>Orientation &amp; AI Foundations</h4><p>Digital literacy, AI ethics, platform onboarding, cohort expectations, and introduction to AI tools and workflows.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(232,160,32,.15);">
+          <div class="wk-label" style="background:rgba(232,160,32,.06);"><span style="color:var(--gold-bright);">WKS 3–4</span></div>
+          <div class="wk-body"><h4>Problem Identification</h4><p>Identifying real-world AI applications — problem scoping and project concept development for the capstone.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(27,110,243,.2);">
+          <div class="wk-label" style="background:rgba(27,110,243,.08);"><span style="color:var(--blue-soft);">WKS 5–6</span></div>
+          <div class="wk-body"><h4>UX Design &amp; Workflow</h4><p>User-centered thinking, AI process design, wireframing, and prototyping. Introduction to design tools and workflow mapping.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(27,110,243,.15);">
+          <div class="wk-label" style="background:rgba(27,110,243,.06);"><span style="color:var(--blue-soft);">WKS 7–8</span></div>
+          <div class="wk-body"><h4>Wireframing &amp; Design Review</h4><p>Structured design review with instructor feedback. Iterating prototypes and preparing for the build phase.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(0,201,167,.2);">
+          <div class="wk-label" style="background:rgba(0,201,167,.08);"><span style="color:var(--teal-bright);">WKS 9–10</span></div>
+          <div class="wk-body"><h4>AI-Assisted Build Phase I</h4><p>Hands-on application development using AI tools, Vibe Coding, and no-code/low-code platforms. First functional build deliverable.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(0,201,167,.15);">
+          <div class="wk-label" style="background:rgba(0,201,167,.06);"><span style="color:var(--teal-bright);">WKS 11–12</span></div>
+          <div class="wk-body"><h4>Advanced Build Phase II</h4><p>Advanced development, portfolio assembly, and certification track completion. Projects reach production-ready standard.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(124,58,237,.2);">
+          <div class="wk-label" style="background:rgba(124,58,237,.08);"><span style="color:var(--violet-soft);">WKS 13–14</span></div>
+          <div class="wk-body"><h4>Testing, Iteration &amp; QA</h4><p>Testing, iteration, and quality assurance — validating real-world readiness and refining the capstone project.</p></div>
+        </div>
+        <div class="wk-row reveal" style="border:1.5px solid rgba(124,58,237,.15);">
+          <div class="wk-label" style="background:rgba(124,58,237,.06);"><span style="color:var(--violet-soft);">WKS 15–16</span></div>
+          <div class="wk-body"><h4>Final Presentation &amp; Certification</h4><p>Capstone presentation, credential issuance (Edureka), employer connections, and workforce handoff. Graduation.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE CORE CURRICULUM DOMAINS -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Learning Framework</span>
+        <h2>Five core <span class="t-grad-gold">curriculum domains</span></h2>
+        <p class="lead">All five domains run concurrently throughout the 16 weeks, woven together into every phase.</p>
+      </div>
+      <div style="max-width:900px;margin:0 auto;">
+        <div class="dom-row reveal" style="background:rgba(232,160,32,.06);border:1.5px solid rgba(232,160,32,.25);">
+          <div class="dom-id" style="background:rgba(232,160,32,.12);border-right:1px solid rgba(232,160,32,.2);"><span style="color:var(--gold-bright);">D-01</span></div>
+          <div class="dom-body"><h3 style="color:var(--gold-bright);">Digital &amp; AI Foundations</h3><p>Generative AI fundamentals · Responsible and ethical use of ChatGPT and AI tools · AI applications in the workplace · AI ethics and bias awareness · Digital literacy and internet safety</p></div>
+        </div>
+        <div class="dom-row reveal" style="background:rgba(27,110,243,.06);border:1.5px solid rgba(27,110,243,.25);">
+          <div class="dom-id" style="background:rgba(27,110,243,.12);border-right:1px solid rgba(27,110,243,.2);"><span style="color:var(--blue-soft);">D-02</span></div>
+          <div class="dom-body"><h3 style="color:var(--blue-soft);">Technical Skill Development</h3><p>Web and app development · AI automation and workflow tools · Vibe Coding and Prompt-to-Build · No-code and low-code platforms · Workflow optimization · AI-assisted software development</p></div>
+        </div>
+        <div class="dom-row reveal d1" style="background:rgba(0,201,167,.06);border:1.5px solid rgba(0,201,167,.25);">
+          <div class="dom-id" style="background:rgba(0,201,167,.12);border-right:1px solid rgba(0,201,167,.2);"><span style="color:var(--teal-bright);">D-03</span></div>
+          <div class="dom-body"><h3 style="color:var(--teal-bright);">Professional &amp; Workforce Readiness</h3><p>Resume development and optimization · Interview preparation and mock interviews · Time management and professional communication · Team collaboration and workplace culture · LinkedIn profile building and optimization</p></div>
+        </div>
+        <div class="dom-row reveal d2" style="background:rgba(124,58,237,.06);border:1.5px solid rgba(124,58,237,.25);">
+          <div class="dom-id" style="background:rgba(124,58,237,.12);border-right:1px solid rgba(124,58,237,.2);"><span style="color:var(--violet-soft);">D-04</span></div>
+          <div class="dom-body"><h3 style="color:var(--violet-soft);">Career &amp; Employment Pathways</h3><p>Career mapping and goal setting · Portfolio alignment with employer expectations · Professional networking and industry introductions · AI Job Board access · 90-day post-graduation employment follow-up and outcome tracking</p></div>
+        </div>
+        <div class="dom-row reveal d3" style="background:rgba(217,119,6,.06);border:1.5px solid rgba(217,119,6,.25);">
+          <div class="dom-id" style="background:rgba(217,119,6,.12);border-right:1px solid rgba(217,119,6,.2);"><span style="color:#FCD34D;">D-05</span></div>
+          <div class="dom-body"><h3 style="color:#FCD34D;">Entrepreneurship &amp; Business Launch</h3><p>LLC and EIN formation · Business plan development · AI freelance income strategy and monetization · Business credit building · Capital access guidance · Digital launch: website, social media, e-commerce setup</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE FEES -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag tag--blue">Course Fees</span>
+        <h2>Individual course <span class="t-grad-gold">enrollment</span></h2>
+        <p class="lead">All courses are 8–12 weeks, live instructor-led, and include an Edureka-issued certificate. All prices in USD.</p>
+      </div>
+      <div style="max-width:900px;margin:0 auto 56px;">
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>Data Science with Python</h3><p>Python fundamentals for analytics, data cleaning, Pandas, NumPy, visualization, SQL, introductory machine learning, and portfolio-ready data projects.</p></div><div><div class="fee-price">$499<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>Artificial Intelligence</h3><p>Core AI concepts, responsible AI use, business applications, automation workflows, model types, and practical AI tools for workforce productivity.</p></div><div><div class="fee-price">$449<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>LLM Prompt Engineering</h3><p>Prompt design, prompt frameworks, output evaluation, role-based prompting, AI workflow documentation, and prompt-to-build techniques.</p></div><div><div class="fee-price">$449<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>Agentic AI Certification</h3><p>Building AI agents, workflow automation, task planning, AI assistants, no-code/low-code automation, tool use, and agent governance.</p></div><div><div class="fee-price">$499<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>MLOps Certification</h3><p>Machine learning operations, model lifecycle, deployment concepts, version control, monitoring, reproducibility, governance, and production-readiness.</p></div><div><div class="fee-price">$349<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>Power BI with Gen AI</h3><p>Power BI dashboards, data modeling, reporting workflows, KPI tracking, DAX basics, and generative AI support for analytics and decision-making.</p></div><div><div class="fee-price">$899<small>one-time</small></div></div></div>
+        <div class="fee-card reveal"><div><div class="dur">8–12 weeks · Live instructor · Certificate</div><h3>Advanced DevOps + Gen AI</h3><p>DevOps foundations with generative AI workflows, CI/CD concepts, cloud deployment, automation, monitoring, and AI-assisted development operations.</p></div><div><div class="fee-price">$899<small>one-time</small></div></div></div>
+        <div class="fee-card reveal" style="border-color:var(--gold-200);background:rgba(232,160,32,.04);"><div><div class="dur">4 months · Live + self-paced · 4 certificates</div><h3>Gen AI Master's Certification</h3><p>A bundled mastery pathway across generative AI, prompt engineering, AI workflows, automation, and applied project delivery.</p></div><div><div class="fee-price">$899<small>bundle</small></div></div></div>
+      </div>
+
+      <!-- PLATFORM SUBSCRIPTIONS -->
+      <div class="sec-head reveal" style="margin-top:0;">
+        <span class="tag">Platform Access</span>
+        <h2>Platform <span class="t-grad-gold">subscriptions</span></h2>
+        <p class="lead">Monthly access to the AIGS platform — billed monthly, cancel anytime.</p>
+      </div>
+      <div class="sub-grid" style="max-width:900px;margin:0 auto;">
+        <div class="sub-card reveal">
+          <h3>Learner</h3>
+          <div class="price">$49<span style="font-size:14px;color:var(--ink-55);font-family:var(--font-body);font-weight:400;">/mo</span></div>
+          <p>Platform access, community, and AI Job Board access for active learners.</p>
+        </div>
+        <div class="sub-card reveal d1" style="border-color:var(--gold-200);">
+          <h3>Builder</h3>
+          <div class="price">$99<span style="font-size:14px;color:var(--ink-55);font-family:var(--font-body);font-weight:400;">/mo</span></div>
+          <p>Learner access plus Builder Console, AI Sandbox, and Grants Radar.</p>
+        </div>
+        <div class="sub-card reveal d2">
+          <h3>Partner Organization</h3>
+          <div class="price">$149<span style="font-size:14px;color:var(--ink-55);font-family:var(--font-body);font-weight:400;">/mo</span></div>
+          <p>Builder access plus organization dashboard and cohort tracking tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="bg-dots"></div>
+        <span class="tag" style="position:relative;">Get Started</span>
+        <h2 style="position:relative;">Ready to <span class="t-grad-gold">begin?</span></h2>
+        <p style="position:relative;">Join a cohort and graduate job-ready in 16 weeks.</p>
+        <div class="cta-band__row" style="position:relative;">
+          <a href="contact.html" class="btn btn--primary btn--lg"><i class="ph ph-rocket-launch"></i>Enroll Now</a>
+          <a href="certification-pricing.html" class="btn btn--outline btn--lg">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="site-dark.js" defer></script>
+</body>
+</html>

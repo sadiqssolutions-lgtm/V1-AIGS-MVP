@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform | AI Global Solution</title>
+  <meta name="description" content="A fully integrated learning ecosystem — AI-powered curriculum, live mentorship, certification tracking, career tools, and partner dashboards." />
+  <link rel="icon" type="image/png" href="assets/aigs-header-logo.jpeg" />
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="aigs-dark.css" />
+  <style>
+    /* feature alternating rows */
+    .feat-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:72px;}
+    .feat-row:last-child{margin-bottom:0;}
+    .feat-row--flip .feat-visual{order:-1;}
+    @media(max-width:860px){.feat-row{grid-template-columns:1fr;gap:32px;}.feat-row--flip .feat-visual{order:0;}}
+    /* feature visual panel */
+    .feat-visual{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);border:1.5px solid var(--gold-200);border-radius:20px;padding:48px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center;}
+    .feat-visual-badge{display:inline-block;background:var(--gold-100);border:1px solid var(--gold-200);color:var(--gold-bright);font-family:var(--font-display);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:4px 14px;border-radius:999px;margin-bottom:18px;}
+    .feat-visual-icon{font-size:52px;color:var(--gold-bright);margin-bottom:16px;}
+    .feat-visual h4{font-size:17px;color:#fff;font-weight:700;margin-bottom:8px;}
+    .feat-visual p{font-size:13px;color:var(--ink-55);max-width:260px;line-height:1.6;}
+    /* tool pills */
+    .tools-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;}
+    .tool-pill{background:var(--glass-1);border:1.5px solid var(--hairline);border-radius:999px;padding:10px 22px;font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--ink-75);display:flex;align-items:center;gap:8px;letter-spacing:.04em;transition:border-color .2s,color .2s;}
+    .tool-pill:hover{border-color:var(--gold-200);color:var(--gold-bright);}
+    .tool-pill i{font-size:16px;}
+    /* coming soon cards */
+    .cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:960px;margin:0 auto;}
+    @media(max-width:760px){.cs-grid{grid-template-columns:1fr;}}
+    .cs-card{background:var(--glass-1);border:1.5px solid var(--gold-200);border-radius:20px;padding:40px 36px;}
+    .cs-card .cs-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px;background:var(--gold-100);border:1.5px solid var(--gold-200);color:var(--gold-bright);}
+    .cs-card h3{font-size:20px;color:#fff;text-align:center;margin-bottom:12px;}
+    .cs-card > p{font-size:14px;color:var(--ink-55);line-height:1.75;text-align:center;margin-bottom:20px;}
+    .cs-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+    .cs-card ul li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink-75);}
+    .cs-card ul li::before{content:"◆";color:var(--gold-bright);font-size:8px;flex-shrink:0;margin-top:5px;}
+    /* responsive grid fixes */
+    @media(max-width:900px){.g-4{grid-template-columns:repeat(2,1fr);}}</style>
+</head>
+<body>
+
+  <header class="phero phero--center">
+    <div class="bg-dots"></div>
+    <div class="bg-word">PLATFORM</div>
+    <div class="container">
+      <span class="tag"><span class="dot"></span>Learning Platform</span>
+      <h1>Everything you need to <span class="t-grad-gold">succeed in AI.</span></h1>
+      <p class="lead">A fully integrated learning ecosystem — from AI-powered curriculum and live mentorship to certification tracking, career tools, and partner dashboards.</p>
+    </div>
+  </header>
+
+  <!-- CORE PILLARS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Core Capabilities</span>
+        <h2>Built for <span class="t-grad-gold">real outcomes.</span></h2>
+        <p class="lead">Our platform is designed around one goal — getting participants job-ready with verified AI credentials, and giving partners full visibility along the way.</p>
+      </div>
+      <div class="grid g-4">
+        <div class="card reveal">
+          <div class="itile"><i class="ph ph-graduation-cap"></i></div>
+          <h4 style="margin:14px 0 8px;">AI-Powered Curriculum</h4>
+          <p style="font-size:14px;color:var(--ink-55);">16-week structured program built with Edureka — featuring adaptive learning paths, hands-on labs, and real-world AI projects.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="itile itile--blue"><i class="ph ph-chart-line-up"></i></div>
+          <h4 style="margin:14px 0 8px;">Progress Tracking</h4>
+          <p style="font-size:14px;color:var(--ink-55);">Real-time dashboards for participants and partners showing module completion, quiz scores, attendance, and assignment status.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="itile itile--teal"><i class="ph ph-certificate"></i></div>
+          <h4 style="margin:14px 0 8px;">Certification Management</h4>
+          <p style="font-size:14px;color:var(--ink-55);">Earn and manage Edureka-verified certifications. Share directly to LinkedIn with one click upon program completion.</p>
+        </div>
+        <div class="card reveal d3">
+          <div class="itile itile--violet"><i class="ph ph-rocket-launch"></i></div>
+          <h4 style="margin:14px 0 8px;">Career Launch Tools</h4>
+          <p style="font-size:14px;color:var(--ink-55);">Resume builder, AI job board access, interview prep modules, and employer connection opportunities — all in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="grid g-4" style="text-align:center;gap:40px;">
+        <div class="reveal">
+          <div class="stat__num" data-count="7" data-suffix="+">7+</div>
+          <div class="stat__label">Certification Tracks</div>
+        </div>
+        <div class="reveal d1">
+          <div class="stat__num" data-count="16">16</div>
+          <div class="stat__label">Week Program</div>
+        </div>
+        <div class="reveal d2">
+          <div class="stat__num" data-count="5">5</div>
+          <div class="stat__label">States Served</div>
+        </div>
+        <div class="reveal d3">
+          <div class="stat__num">24/7</div>
+          <div class="stat__label">Platform Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE DEEP-DIVES -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Feature Spotlight</span>
+        <h2>Every tool you <span class="t-grad-gold">need to grow.</span></h2>
+        <p class="lead">From your first login to your first job placement — the platform supports you at every stage.</p>
+      </div>
+
+      <!-- Feature 1: Labs -->
+      <div class="feat-row reveal">
+        <div>
+          <span class="tag" style="margin-bottom:16px;">Learning Environment</span>
+          <h2 style="font-size:clamp(22px,3vw,30px);color:#fff;margin-bottom:14px;">Interactive <span class="t-grad-gold">AI Labs &amp; Projects</span></h2>
+          <p style="font-size:15px;color:var(--ink-55);line-height:1.75;margin-bottom:22px;">Participants don't just watch videos — they build. Every module includes hands-on labs using real AI tools, live coding environments, and capstone projects that go straight into your portfolio.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle"></i>Hands-on labs with ChatGPT, Copilot, and Gemini</li>
+            <li><i class="ph ph-check-circle"></i>Real-world capstone projects per certification track</li>
+            <li><i class="ph ph-check-circle"></i>Peer review and cohort collaboration tools</li>
+            <li><i class="ph ph-check-circle"></i>Instant feedback from automated graders + instructors</li>
+            <li><i class="ph ph-check-circle"></i>Portfolio builder — downloadable upon completion</li>
+          </ul>
+        </div>
+        <div class="feat-visual">
+          <div class="feat-visual-badge">Live Environment</div>
+          <i class="ph ph-flask feat-visual-icon"></i>
+          <h4>Hands-On AI Labs</h4>
+          <p>Build real projects using industry tools — not just theory</p>
+        </div>
+      </div>
+
+      <!-- Feature 2: Live Sessions -->
+      <div class="feat-row feat-row--flip reveal">
+        <div>
+          <span class="tag tag--teal" style="margin-bottom:16px;">Mentorship</span>
+          <h2 style="font-size:clamp(22px,3vw,30px);color:#fff;margin-bottom:14px;">Live Sessions with <span class="t-grad-teal">Expert Instructors</span></h2>
+          <p style="font-size:15px;color:var(--ink-55);line-height:1.75;margin-bottom:22px;">Participants have access to scheduled live sessions, office hours, and Q&amp;A with Edureka-certified instructors throughout the 16-week program — not just pre-recorded content.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle" style="color:var(--teal-bright);"></i>Weekly live instructor-led sessions per track</li>
+            <li><i class="ph ph-check-circle" style="color:var(--teal-bright);"></i>Recorded replays available 24/7</li>
+            <li><i class="ph ph-check-circle" style="color:var(--teal-bright);"></i>Dedicated office hours for 1-on-1 questions</li>
+            <li><i class="ph ph-check-circle" style="color:var(--teal-bright);"></i>YARI cohorts include community group sessions</li>
+            <li><i class="ph ph-check-circle" style="color:var(--teal-bright);"></i>AARI cohorts include professional development workshops</li>
+          </ul>
+        </div>
+        <div class="feat-visual" style="border-color:var(--teal-200);">
+          <div class="feat-visual-badge" style="background:var(--teal-100);border-color:var(--teal-200);color:var(--teal-bright);">Weekly Live</div>
+          <i class="ph ph-microphone feat-visual-icon" style="color:var(--teal-bright);"></i>
+          <h4>Expert-Led Sessions</h4>
+          <p>Edureka-certified instructors guide every cohort live</p>
+        </div>
+      </div>
+
+      <!-- Feature 3: Partner Dashboard -->
+      <div class="feat-row reveal">
+        <div>
+          <span class="tag tag--blue" style="margin-bottom:16px;">Partner Dashboard</span>
+          <h2 style="font-size:clamp(22px,3vw,30px);color:#fff;margin-bottom:14px;">Full <span class="t-grad-blue">Cohort Visibility</span></h2>
+          <p style="font-size:15px;color:var(--ink-55);line-height:1.75;margin-bottom:22px;">Workforce partners and organizational sponsors get a dedicated dashboard to monitor their cohort's progress, engagement rates, and certification outcomes in real time.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle" style="color:var(--blue-soft);"></i>Real-time cohort enrollment and completion data</li>
+            <li><i class="ph ph-check-circle" style="color:var(--blue-soft);"></i>Individual participant progress tracking</li>
+            <li><i class="ph ph-check-circle" style="color:var(--blue-soft);"></i>Attendance and engagement reports</li>
+            <li><i class="ph ph-check-circle" style="color:var(--blue-soft);"></i>Certification completion notifications</li>
+            <li><i class="ph ph-check-circle" style="color:var(--blue-soft);"></i>Export reports for WIOA and compliance documentation</li>
+          </ul>
+        </div>
+        <div class="feat-visual" style="border-color:var(--blue-200);">
+          <div class="feat-visual-badge" style="background:var(--blue-100);border-color:var(--blue-200);color:var(--blue-soft);">Partner Access</div>
+          <i class="ph ph-chart-bar feat-visual-icon" style="color:var(--blue-soft);"></i>
+          <h4>Live Cohort Dashboard</h4>
+          <p>Track your community's AI workforce transformation in real time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL FEATURES GRID -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">All Features</span>
+        <h2>Everything <span class="t-grad-gold">included.</span></h2>
+        <p class="lead">No hidden add-ons. Every feature below is available to enrolled participants and partner organizations from day one.</p>
+      </div>
+      <div class="grid g-3">
+        <div class="card reveal">
+          <div class="itile"><i class="ph ph-device-mobile"></i></div>
+          <h4 style="margin:14px 0 8px;">Mobile-First Access</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Full platform access on any device — phone, tablet, or desktop. Learn on your schedule, wherever you are.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="itile itile--teal"><i class="ph ph-medal"></i></div>
+          <h4 style="margin:14px 0 8px;">Shareable Certifications</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Edureka-verified digital badges and certificates shareable directly to LinkedIn, Indeed, and employer portals.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="itile itile--blue"><i class="ph ph-clipboard-text"></i></div>
+          <h4 style="margin:14px 0 8px;">WIOA-Aligned Reporting</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Built-in compliance reporting for workforce boards, nonprofits, and government partners that require WIOA documentation.</p>
+        </div>
+        <div class="card reveal">
+          <div class="itile itile--violet"><i class="ph ph-briefcase"></i></div>
+          <h4 style="margin:14px 0 8px;">Job Placement Support</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Integrated job board, employer partnerships, resume review, and mock interview tools to connect graduates with opportunities.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="itile itile--emerald"><i class="ph ph-bell-ringing"></i></div>
+          <h4 style="margin:14px 0 8px;">Smart Notifications</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Automated reminders for upcoming sessions, assignment deadlines, new modules, and cohort milestones via email and SMS.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="itile itile--blue"><i class="ph ph-globe-hemisphere-west"></i></div>
+          <h4 style="margin:14px 0 8px;">Multi-Language Support</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Platform content available in multiple languages to serve diverse communities across our 5-state service area.</p>
+        </div>
+        <div class="card reveal">
+          <div class="itile"><i class="ph ph-lock-key"></i></div>
+          <h4 style="margin:14px 0 8px;">Secure &amp; Private</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Enterprise-grade data security with CCPA and FERPA compliance. Participant data is never sold or shared without consent.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="itile itile--teal"><i class="ph ph-users-three"></i></div>
+          <h4 style="margin:14px 0 8px;">Cohort Community</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Built-in discussion boards, peer study groups, and alumni networks to keep your cohort connected beyond graduation.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="itile itile--violet"><i class="ph ph-headset"></i></div>
+          <h4 style="margin:14px 0 8px;">Dedicated Support</h4>
+          <p style="font-size:13.5px;color:var(--ink-55);">Technical support, academic counseling, and program coordination — real people available within 48 hours for any issue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TOOLS INTEGRATION -->
+  <section class="section">
+    <div class="container" style="text-align:center;">
+      <div class="sec-head reveal">
+        <span class="tag">Tools &amp; Integrations</span>
+        <h2>Train on <span class="t-grad-gold">real AI tools.</span></h2>
+        <p class="lead">Participants gain hands-on experience with the same tools used by today's top employers — not outdated simulations.</p>
+      </div>
+      <div class="tools-wrap reveal">
+        <div class="tool-pill"><i class="ph ph-robot"></i>ChatGPT / OpenAI</div>
+        <div class="tool-pill"><i class="ph ph-windows-logo"></i>Microsoft Copilot</div>
+        <div class="tool-pill"><i class="ph ph-google-logo"></i>Google Gemini</div>
+        <div class="tool-pill"><i class="ph ph-code"></i>Python &amp; TensorFlow</div>
+        <div class="tool-pill"><i class="ph ph-cloud"></i>AWS Cloud Services</div>
+        <div class="tool-pill"><i class="ph ph-cloud-lightning"></i>Microsoft Azure AI</div>
+        <div class="tool-pill"><i class="ph ph-chart-bar"></i>Power BI &amp; Tableau</div>
+        <div class="tool-pill"><i class="ph ph-shield-check"></i>Cybersecurity Stack</div>
+        <div class="tool-pill"><i class="ph ph-gear"></i>DevOps &amp; CI/CD</div>
+        <div class="tool-pill"><i class="ph ph-graduation-cap"></i>Edureka LMS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Coming Soon</span>
+        <h2>Expanding the <span class="t-grad-gold">platform.</span></h2>
+        <p class="lead">Two powerful features are in development and launching soon — GTech Gateway and the AI Bulletin Board will take the platform to the next level.</p>
+      </div>
+      <div class="cs-grid">
+        <div class="cs-card reveal">
+          <span class="tag" style="display:block;text-align:center;margin:0 auto 20px;">Launching Soon</span>
+          <div class="cs-icon"><i class="ph ph-globe-hemisphere-west"></i></div>
+          <h3>GTech Gateway</h3>
+          <p>A dedicated hub connecting global AI talent to U.S. employers, workforce development programs, and economic opportunities — bridging the international skills gap through the AIGS network.</p>
+          <ul>
+            <li>International talent-to-employer matching</li>
+            <li>Cross-border workforce placement support</li>
+            <li>Global partner network access</li>
+            <li>Visa-ready credential documentation tools</li>
+          </ul>
+        </div>
+        <div class="cs-card reveal d1">
+          <span class="tag" style="display:block;text-align:center;margin:0 auto 20px;">Launching Soon</span>
+          <div class="cs-icon"><i class="ph ph-push-pin"></i></div>
+          <h3>AI Bulletin Board</h3>
+          <p>A live community resource board — job postings, AI industry events, scholarship announcements, partner news, and program updates, all in one place for the entire AIGS network.</p>
+          <ul>
+            <li>Curated AI job board for graduates</li>
+            <li>Upcoming events, webinars &amp; workshops</li>
+            <li>Scholarship &amp; funding announcements</li>
+            <li>Partner news and program updates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="bg-dots"></div>
+        <span class="tag" style="position:relative;">Get Started</span>
+        <h2 style="position:relative;">Ready to experience the <span class="t-grad-gold">platform?</span></h2>
+        <p style="position:relative;">Whether you're enrolling as a participant or onboarding your organization — the platform is ready for you today.</p>
+        <div class="cta-band__row" style="position:relative;">
+          <a href="contact.html" class="btn btn--primary btn--lg"><i class="ph ph-rocket-launch"></i>Enroll Now</a>
+          <a href="opportunity-ai.html" class="btn btn--outline btn--lg">Become a Partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="site-dark.js" defer></script>
+</body>
+</html>

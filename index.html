@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Global Solution | Build the AI Workforce of Tomorrow</title>
+  <meta name="description" content="AI Global Solution is a vertically integrated AI workforce EdTech platform — training, technology, and placement across five states, powered by Edureka." />
+  <link rel="icon" type="image/png" href="assets/aigs-header-logo.jpeg" />
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="aigs-dark.css" />
+  <style>
+    /* ---- page-local: home ---- */
+    .hero{position:relative;overflow:hidden;background:var(--wash-hero);}
+    .hero__inner{position:relative;z-index:2;padding:clamp(48px,7vw,92px) 0 clamp(56px,8vw,100px);display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;}
+    .hero h1{font-size:clamp(38px,5.4vw,64px);margin:20px 0 22px;}
+    .hero .lead{max-width:540px;color:var(--ink-75);}
+    .hero__cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 36px;}
+    .hero__stats{display:flex;gap:34px;flex-wrap:wrap;}
+    .hero__stats .stat__num{font-size:clamp(28px,3vw,38px);}
+    /* console panel */
+    .console{position:relative;border-radius:var(--radius-xl);padding:26px;background:linear-gradient(160deg,rgba(27,110,243,.14),rgba(20,34,54,.6));border:1px solid var(--hairline);box-shadow:var(--shadow-lg);backdrop-filter:blur(10px);}
+    .console__glow{position:absolute;inset:-30% -10% auto;height:60%;background:radial-gradient(ellipse,rgba(0,201,167,.22),transparent 70%);filter:blur(20px);pointer-events:none;}
+    .console__title{position:relative;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:18px;}
+    .crow{position:relative;display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--hairline-soft);}
+    .crow:last-child{border-bottom:none;padding-bottom:0;}
+    .crow h5{font-family:var(--font-heading);font-size:15px;font-weight:600;color:#fff;margin-bottom:3px;}
+    .crow p{font-size:13px;color:var(--ink-55);line-height:1.5;}
+    .cbadge{width:46px;height:46px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:14px;color:#04231d;background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));}
+    .cbadge.t{background:linear-gradient(135deg,var(--teal-bright),#00a085);}
+    .cbadge.b{background:linear-gradient(135deg,var(--blue-bright),var(--blue));color:#fff;}
+
+    /* trust strip */
+    .trust{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:rgba(2,11,24,.4);padding:18px 0;}
+    .trust__row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+    .chip{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-55);padding:7px 16px;border:1px solid var(--hairline);border-radius:999px;background:var(--glass-1);}
+    .chip i{color:var(--gold-bright);font-size:14px;}
+
+    /* program cards */
+    .prog{display:flex;flex-direction:column;}
+    .prog h3{font-size:20px;margin:18px 0 10px;}
+    .prog p{font-size:14.5px;color:var(--ink-55);line-height:1.65;flex:1;}
+    .prog .more{margin-top:16px;font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--gold-bright);display:inline-flex;align-items:center;gap:6px;}
+
+    /* initiatives */
+    .init-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+    .init{position:relative;padding:34px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--hairline);background:var(--glass-2);}
+    .init::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+    .init--yari::before{background:linear-gradient(90deg,var(--teal),var(--teal-bright));}
+    .init--aari::before{background:linear-gradient(90deg,var(--violet),var(--violet-bright));}
+    .init__head{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .ilogo{width:64px;height:64px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:14px;color:#06121f;background:radial-gradient(circle at 30% 22%,#fff,#F5C050 34%,#C9951A 70%,#0D2550);}
+    .init--yari .ilogo{border:2px solid var(--teal-200);box-shadow:0 0 18px rgba(0,201,167,.3);}
+    .init--aari .ilogo{border:2px solid var(--violet-200);box-shadow:0 0 18px rgba(124,58,237,.3);background:radial-gradient(circle at 30% 22%,#fff,#F5C050 34%,#C9951A 70%,#1A0840);}
+    .init__head .lbl{font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+    .init--yari .lbl{color:var(--teal-bright);}
+    .init--aari .lbl{color:var(--violet-soft);}
+    .init__head h3{font-size:23px;}
+    .init p.desc{font-size:14.5px;color:var(--ink-55);margin-bottom:18px;line-height:1.65;}
+
+    /* states band */
+    .states{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+    .state{position:relative;text-align:center;padding:28px 16px;border-radius:var(--radius-lg);border:1px solid var(--hairline);background:var(--glass-1);transition:all var(--dur) var(--ease-out);}
+    .state:hover{transform:translateY(-4px);border-color:var(--blue-200);box-shadow:var(--glow-blue);}
+    .state .dot{width:9px;height:9px;border-radius:50%;background:var(--teal-bright);margin:0 auto 14px;box-shadow:0 0 12px var(--teal);animation:pulse 2.4s var(--ease-soft) infinite;}
+    .state .code{font-family:var(--font-display);font-weight:800;font-size:30px;color:#fff;letter-spacing:.04em;}
+    .state .nm{font-size:12px;color:var(--ink-40);margin-top:6px;text-transform:uppercase;letter-spacing:.08em;}
+
+    /* impact stat strip */
+    .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+    .impact-cell{text-align:center;padding:28px;border-radius:var(--radius-lg);border:1px solid var(--hairline);background:var(--glass-1);}
+
+    /* why grid */
+    .why{display:flex;gap:14px;align-items:flex-start;padding:24px;border-radius:var(--radius-lg);border:1px solid var(--hairline);background:var(--glass-2);transition:all var(--dur) var(--ease-out);}
+    .why:hover{transform:translateY(-3px);border-color:var(--gold-200);}
+    .why h4{font-size:16px;margin-bottom:6px;color:#fff;}
+    .why p{font-size:13.5px;color:var(--ink-55);line-height:1.6;}
+
+    /* testimonials */
+    .quote{padding:30px;border-radius:var(--radius-lg);border:1px solid var(--hairline);background:var(--glass-2);}
+    .quote__stars{color:var(--gold-bright);font-size:15px;letter-spacing:3px;margin-bottom:14px;}
+    .quote p{font-size:15px;color:var(--ink-75);line-height:1.7;margin-bottom:20px;}
+    .quote__who{display:flex;align-items:center;gap:13px;}
+    .qav{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:#06121f;background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));}
+    .quote__who .qn{font-family:var(--font-heading);font-weight:600;font-size:14px;color:#fff;}
+    .quote__who .qr{font-size:12.5px;color:var(--ink-40);}
+
+    /* final cta */
+    .final{position:relative;overflow:hidden;text-align:center;border-radius:var(--radius-xl);padding:clamp(48px,7vw,80px) 32px;background:linear-gradient(135deg,rgba(27,110,243,.16),rgba(124,58,237,.1)),var(--navy);border:1px solid var(--hairline);}
+    .final h2{margin-bottom:14px;}
+    .final p{font-size:18px;color:var(--ink-55);max-width:580px;margin:0 auto 30px;}
+    .final__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+    @media(max-width:980px){
+      .hero__inner{grid-template-columns:1fr;gap:40px;}
+      .init-grid{grid-template-columns:1fr;}
+      .states{grid-template-columns:repeat(2,1fr);}
+      .impact-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:560px){.states{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="bg-dots"></div>
+    <div class="bg-word">AIGS</div>
+    <div class="container">
+      <div class="hero__inner">
+        <div>
+          <span class="tag reveal"><span class="dot"></span>AI Workforce · EdTech · Powered by Edureka</span>
+          <h1 class="reveal d1">Build the AI workforce <span class="t-grad-gold">of tomorrow.</span></h1>
+          <p class="lead reveal d2">A vertically integrated AI workforce platform delivering training, technology, and placement — turning underserved talent into the certified, job-ready workforce of the AI economy.</p>
+          <div class="hero__cta reveal d3">
+            <a href="contact.html" class="btn btn--primary btn--lg"><i class="ph ph-rocket-launch"></i>Enroll Now</a>
+            <a href="opportunity-ai.html" class="btn btn--outline btn--lg">Become a Workforce Partner</a>
+          </div>
+          <div class="hero__stats reveal d4">
+            <div><div class="stat__num"><span data-count="5">5</span></div><div class="stat__label">States Served</div></div>
+            <div><div class="stat__num teal"><span data-count="2400" data-suffix="+">2400+</span></div><div class="stat__label">Learners Trained</div></div>
+            <div><div class="stat__num blue"><span data-count="92" data-suffix="%">92%</span></div><div class="stat__label">Completion</div></div>
+            <div><div class="stat__num"><span data-count="16">16</span></div><div class="stat__label">Week Bootcamp</div></div>
+          </div>
+        </div>
+        <div class="console reveal d2">
+          <div class="console__glow"></div>
+          <div class="console__title">Cohort → Career Pipeline</div>
+          <div class="crow">
+            <div class="cbadge">16</div>
+            <div><h5>16-Week AI Bootcamp</h5><p>Cohort-based, WIOA-eligible training in AI, web, app &amp; digital marketing.</p></div>
+          </div>
+          <div class="crow">
+            <div class="cbadge t">CRT</div>
+            <div><h5>Stackable Certifications</h5><p>Edureka-, IBM- &amp; Google-aligned credentials that build toward mastery.</p></div>
+          </div>
+          <div class="crow">
+            <div class="cbadge b">JOB</div>
+            <div><h5>Internship &amp; Placement</h5><p>Employer referrals, workforce-board connections &amp; 90-day follow-up.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="container">
+      <div class="trust__row">
+        <span class="chip"><i class="ph ph-shield-check"></i>WIOA-Aligned</span>
+        <span class="chip"><i class="ph ph-map-pin"></i>5 States &amp; Growing</span>
+        <span class="chip"><i class="ph ph-handshake"></i>Powered by Edureka</span>
+        <span class="chip"><i class="ph ph-rocket-launch"></i>YARI · Youth</span>
+        <span class="chip"><i class="ph ph-users"></i>AARI · Adults</span>
+        <span class="chip"><i class="ph ph-certificate"></i>Stackable Certifications</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">What We Do</span>
+        <h2>One ecosystem. <span class="t-grad-gold">Infinite impact.</span></h2>
+        <p class="lead">Four workforce-ready disciplines, delivered through a modern EdTech platform and a network of community and employer partners.</p>
+      </div>
+      <div class="grid g-4">
+        <div class="card card--bar bar-gold prog reveal">
+          <div class="itile"><i class="ph ph-graduation-cap"></i></div>
+          <h3>AI Workforce Training</h3>
+          <p>Practical AI, automation and applied-AI skills for the modern workforce — from foundations to job-ready fluency.</p>
+          <a href="programs.html" class="more">Explore <i class="ph ph-arrow-right"></i></a>
+        </div>
+        <div class="card card--bar bar-blue prog reveal d1">
+          <div class="itile itile--blue"><i class="ph ph-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Full-stack web skills from foundations to deployment, with portfolio-ready projects at every milestone.</p>
+          <a href="programs.html" class="more">Explore <i class="ph ph-arrow-right"></i></a>
+        </div>
+        <div class="card card--bar bar-violet prog reveal d2">
+          <div class="itile itile--violet"><i class="ph ph-device-mobile"></i></div>
+          <h3>App Development</h3>
+          <p>Build and launch real apps and digital products from day one of training through to release.</p>
+          <a href="programs.html" class="more">Explore <i class="ph ph-arrow-right"></i></a>
+        </div>
+        <div class="card card--bar bar-emerald prog reveal d3">
+          <div class="itile itile--emerald"><i class="ph ph-megaphone"></i></div>
+          <h3>Digital Marketing</h3>
+          <p>Modern digital marketing, content and growth skills that translate directly into income pathways.</p>
+          <a href="programs.html" class="more">Explore <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INITIATIVES -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag tag--teal"><span class="dot"></span>Our Initiatives</span>
+        <h2>Two pathways. <span class="t-grad-teal">One mission.</span></h2>
+        <p class="lead">Purpose-built tracks for youth and adults — each with cohort training, wraparound support and a route to real careers.</p>
+      </div>
+      <div class="init-grid">
+        <div class="init init--yari reveal">
+          <div class="init__head">
+            <img src="assets/yari-logo.jpeg" alt="YARI — Youth Advancement & Reinvestment Initiative" class="logo-badge" style="width:64px;height:64px;">
+            <div>
+              <div class="lbl">Youth Advancement &amp; Reinvestment</div>
+              <h3>YARI Initiative</h3>
+            </div>
+          </div>
+          <p class="desc">Preparing youth ages 14–21 for the AI economy with hands-on training, peer cohorts, certifications and internship pathways.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle"></i>AI &amp; tech certifications</li>
+            <li><i class="ph ph-check-circle"></i>Wraparound services &amp; reintegration support</li>
+            <li><i class="ph ph-check-circle"></i>Internship pipeline &amp; capstone portfolio</li>
+          </ul>
+          <a href="yari-initiative.html" class="btn btn--teal btn--sm" style="margin-top:22px;"><i class="ph ph-arrow-right"></i>Explore YARI</a>
+        </div>
+        <div class="init init--aari reveal d1">
+          <div class="init__head">
+            <img src="assets/aari-logo.jpeg" alt="AARI — Adult Advancement & Reinvestment Initiative" class="logo-badge" style="width:64px;height:64px;">
+            <div>
+              <div class="lbl">Adult Advancement &amp; Reinvestment</div>
+              <h3>AARI Initiative</h3>
+            </div>
+          </div>
+          <p class="desc">Empowering adults 18+ to re-enter and advance in the workforce through AI upskilling, career mobility and entrepreneurship.</p>
+          <ul class="checks">
+            <li><i class="ph ph-check-circle"></i>AI upskilling &amp; career advancement</li>
+            <li><i class="ph ph-check-circle"></i>Employer referrals &amp; job placement</li>
+            <li><i class="ph ph-check-circle"></i>Entrepreneurship &amp; freelance pathways</li>
+          </ul>
+          <a href="aari-initiative.html" class="btn btn--violet btn--sm" style="margin-top:22px;"><i class="ph ph-arrow-right"></i>Explore AARI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE WE OPERATE -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag tag--blue">Where We Operate</span>
+        <h2>Serving five states <span class="t-grad-blue">— and growing.</span></h2>
+      </div>
+      <div class="states">
+        <div class="state reveal"><div class="dot"></div><div class="code">TX</div><div class="nm">Texas</div></div>
+        <div class="state reveal d1"><div class="dot"></div><div class="code">VA</div><div class="nm">Virginia</div></div>
+        <div class="state reveal d2"><div class="dot"></div><div class="code">MI</div><div class="nm">Michigan</div></div>
+        <div class="state reveal d3"><div class="dot"></div><div class="code">GA</div><div class="nm">Georgia</div></div>
+        <div class="state reveal d4"><div class="dot"></div><div class="code">CA</div><div class="nm">California</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section section--abyss">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Our Impact</span>
+        <h2>Outcomes that <span class="t-grad-gold">compound.</span></h2>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-cell reveal"><div class="stat__num"><span data-count="2400" data-suffix="+">2400+</span></div><div class="stat__label">Learners Trained</div></div>
+        <div class="impact-cell reveal d1"><div class="stat__num teal"><span data-count="92" data-suffix="%">92%</span></div><div class="stat__label">Program Completion</div></div>
+        <div class="impact-cell reveal d2"><div class="stat__num blue"><span data-count="90" data-suffix="-day">90-day</span></div><div class="stat__label">Employment Follow-up</div></div>
+        <div class="impact-cell reveal d3"><div class="stat__num violet"><span data-count="5">5</span></div><div class="stat__label">States &amp; Growing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag">Why AIGS</span>
+        <h2>A workforce engine, <span class="t-grad-gold">end to end.</span></h2>
+      </div>
+      <div class="grid g-3">
+        <div class="why reveal"><div class="itile"><i class="ph ph-users-three"></i></div><div><h4>Cohort-Based</h4><p>Live, supported cohorts that build community and accountability — not lonely self-paced courses.</p></div></div>
+        <div class="why reveal d1"><div class="itile itile--teal"><i class="ph ph-shield-check"></i></div><div><h4>WIOA-Eligible</h4><p>Funding-aligned programs that workforce boards and partners can deploy and report with confidence.</p></div></div>
+        <div class="why reveal d2"><div class="itile itile--blue"><i class="ph ph-stack"></i></div><div><h4>Stackable Certifications</h4><p>Credentials that build on each other — from foundations toward advanced, employer-recognized mastery.</p></div></div>
+        <div class="why reveal d1"><div class="itile itile--violet"><i class="ph ph-briefcase"></i></div><div><h4>Placement-Driven</h4><p>Internship matching, employer referrals and a 90-day follow-up that ties training to real outcomes.</p></div></div>
+        <div class="why reveal d2"><div class="itile itile--emerald"><i class="ph ph-handshake"></i></div><div><h4>Partner Network</h4><p>Workforce boards, nonprofits, employers and community orgs across five states and growing.</p></div></div>
+        <div class="why reveal d3"><div class="itile"><i class="ph ph-graduation-cap"></i></div><div><h4>Powered by Edureka</h4><p>World-class curriculum and certification capacity through our partnership with Edureka.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="tag tag--emerald">Voices of Impact</span>
+        <h2>Real people. <span class="t-grad-gold">Real momentum.</span></h2>
+      </div>
+      <div class="grid g-3">
+        <div class="quote reveal">
+          <div class="quote__stars">★★★★★</div>
+          <p>"The program didn't just give me a certificate — it gave me a career path. Within 60 days of graduating I had two offers and the confidence to negotiate."</p>
+          <div class="quote__who"><div class="qav">JM</div><div><div class="qn">James M.</div><div class="qr">YARI Graduate · Dallas, TX</div></div></div>
+        </div>
+        <div class="quote reveal d1">
+          <div class="quote__stars">★★★★★</div>
+          <p>"I came in with no tech background. After 16 weeks I landed a remote role in AI data operations. AIGS didn't just train me — they believed in me."</p>
+          <div class="quote__who"><div class="qav">LA</div><div><div class="qn">Lisa A.</div><div class="qr">AARI Graduate · California</div></div></div>
+        </div>
+        <div class="quote reveal d2">
+          <div class="quote__stars">★★★★★</div>
+          <p>"As a workforce board, we need partners who deliver measurable outcomes. AIGS handled implementation end-to-end and produced results we could report with confidence."</p>
+          <div class="quote__who"><div class="qav">RD</div><div><div class="qn">Rachel D.</div><div class="qr">Workforce Director · Virginia</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="final reveal">
+        <div class="bg-dots"></div>
+        <span class="tag" style="position:relative;">Get Started</span>
+        <h2 style="position:relative;margin-top:16px;">Ready to transform <span class="t-grad-gold">workforce development?</span></h2>
+        <p style="position:relative;">Whether you're a workforce partner or an aspiring AI professional, we have a pathway for you.</p>
+        <div class="final__cta" style="position:relative;">
+          <a href="opportunity-ai.html" class="btn btn--primary btn--lg"><i class="ph ph-handshake"></i>Become a Workforce Partner</a>
+          <a href="contact.html" class="btn btn--outline btn--lg">Enroll in Our Program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="site-dark.js" defer></script>
+</body>
+</html>

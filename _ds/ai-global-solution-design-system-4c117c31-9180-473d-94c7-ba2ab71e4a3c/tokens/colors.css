@@ -1,0 +1,110 @@
+/* ============================================================
+   AI GLOBAL SOLUTION — COLOR SYSTEM
+   A premium dark, futuristic AI/EdTech palette.
+   Deep navy canvas · gold as the brand signature ·
+   a disciplined family of accents that each carry meaning:
+     gold    → brand, certification, premium
+     teal    → YARI (youth) · growth · success
+     blue    → platform · technology · links
+     violet  → AARI (adults) · creative · enterprise
+     emerald → marketing · outcomes
+   ============================================================ */
+:root {
+  /* ---- Navy canvas (darkest → elevated) ---- */
+  --navy-abyss:   #020B18;  /* footer, deepest wells */
+  --navy-deep:    #0D1B2E;  /* default page background */
+  --navy:         #142236;  /* raised panels */
+  --navy-2:       #1A2E4A;  /* alt sections, hovered surface */
+  --navy-line:    #213253;  /* hairline on navy */
+
+  /* ---- Gold — the brand signature ---- */
+  --gold-deep:    #C9951A;
+  --gold:         #E8A020;
+  --gold-bright:  #F5C050;
+  --gold-100:     rgba(232, 160, 32, 0.12);
+  --gold-200:     rgba(232, 160, 32, 0.25);
+
+  /* ---- Teal — YARI / youth / growth ---- */
+  --teal:         #00C9A7;
+  --teal-bright:  #3DDFC8;
+  --teal-100:     rgba(0, 201, 167, 0.12);
+  --teal-200:     rgba(0, 201, 167, 0.28);
+
+  /* ---- Electric blue — platform / tech ---- */
+  --blue:         #1B6EF3;
+  --blue-bright:  #4A92FF;
+  --blue-soft:    #93C5FD;
+  --blue-100:     rgba(27, 110, 243, 0.12);
+  --blue-200:     rgba(27, 110, 243, 0.28);
+
+  /* ---- Violet — AARI / adults / creative ---- */
+  --violet:       #7C3AED;
+  --violet-bright:#A855F7;
+  --violet-soft:  #C4B5FD;
+  --violet-100:   rgba(124, 58, 237, 0.12);
+  --violet-200:   rgba(124, 58, 237, 0.28);
+
+  /* ---- Emerald — marketing / outcomes ---- */
+  --emerald:      #059669;
+  --emerald-bright:#34D399;
+  --emerald-soft: #6EE7B7;
+  --emerald-100:  rgba(5, 150, 105, 0.12);
+
+  /* ---- Ink (text on dark) ---- */
+  --ink-100:  #FFFFFF;             /* headings */
+  --ink-90:   rgba(255,255,255,0.90);
+  --ink-75:   rgba(255,255,255,0.75); /* body */
+  --ink-55:   rgba(255,255,255,0.55); /* muted */
+  --ink-40:   rgba(255,255,255,0.40); /* faint labels */
+  --ink-25:   rgba(255,255,255,0.25); /* legal / placeholder */
+
+  /* ---- Glass surfaces & hairlines (on navy) ---- */
+  --glass-1:   rgba(255,255,255,0.025); /* base card */
+  --glass-2:   rgba(255,255,255,0.04);  /* raised card */
+  --glass-3:   rgba(255,255,255,0.06);  /* hovered / header row */
+  --hairline:  rgba(255,255,255,0.08);
+  --hairline-soft: rgba(255,255,255,0.05);
+
+  /* ---- Semantic feedback ---- */
+  --success:   #34D399;
+  --warning:   #F5C050;
+  --error:     #EF4444;
+  --info:      #4A92FF;
+
+  /* ============================================================
+     SEMANTIC ALIASES — prefer these in components
+     ============================================================ */
+  --bg-page:        var(--navy-deep);
+  --bg-alt:         var(--navy-2);
+  --bg-abyss:       var(--navy-abyss);
+  --surface-card:   var(--glass-1);
+  --surface-raised: var(--glass-2);
+  --surface-hover:  var(--glass-3);
+  --border-card:    var(--hairline);
+  --border-strong:  var(--gold-200);
+
+  --text-heading:   var(--ink-100);
+  --text-body:      var(--ink-75);
+  --text-muted:     var(--ink-55);
+  --text-faint:     var(--ink-40);
+
+  --brand:          var(--gold);
+  --brand-deep:     var(--gold-deep);
+  --brand-bright:   var(--gold-bright);
+  --accent-youth:   var(--teal);     /* YARI */
+  --accent-adult:   var(--violet);   /* AARI */
+  --accent-tech:    var(--blue);     /* platform */
+  --accent-growth:  var(--emerald);  /* marketing */
+
+  /* ---- Signature gradients ---- */
+  --grad-brand:  linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+  --grad-tech:   linear-gradient(135deg, var(--blue) 0%, var(--gold) 100%);
+  --grad-aurora: linear-gradient(120deg, var(--teal) 0%, var(--blue) 50%, var(--violet) 100%);
+  --grad-ink:    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+
+  /* Hero ambient wash — drop on any dark hero/section */
+  --wash-hero:
+    radial-gradient(ellipse 120% 80% at 60% 0%, rgba(27,110,243,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(0,201,167,0.10) 0%, transparent 50%),
+    var(--navy-deep);
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | AI Global Solution</title>
+  <meta name="description" content="Start your AI journey or partner with AI Global Solution. Reach our team for enrollment, partnerships and general inquiries." />
+  <link rel="icon" type="image/png" href="assets/aigs-header-logo.jpeg" />
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+  <link rel="stylesheet" href="aigs-dark.css" />
+  <style>
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start;}
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+    .cmethod{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--radius-lg);border:1px solid var(--hairline);background:var(--glass-1);margin-bottom:14px;}
+    .cmethod h4{font-size:15px;color:#fff;margin-bottom:3px;}
+    .cmethod p{font-size:13.5px;color:var(--ink-55);}
+    .cmethod a{color:var(--gold-bright);}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
+    .form-grid .full{grid-column:1 / -1;}
+    @media(max-width:560px){.form-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <header class="phero phero--center">
+    <div class="bg-dots"></div>
+    <div class="bg-word">CONNECT</div>
+    <div class="container">
+      <span class="tag"><span class="dot"></span>Get In Touch</span>
+      <h1>Let's start building <span class="t-grad-gold">your future.</span></h1>
+      <p class="lead">Whether you're a participant ready to enroll or a partner ready to launch a cohort — we're here to help you take the next step.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- methods -->
+        <div class="reveal">
+          <div class="cmethod"><div class="itile"><i class="ph ph-phone"></i></div><div><h4>Call Us</h4><p><a href="tel:2145574982">214-557-4982</a></p></div></div>
+          <div class="cmethod"><div class="itile itile--blue"><i class="ph ph-envelope-simple"></i></div><div><h4>General Inquiries</h4><p><a href="mailto:info@aiglobalsolution.org">info@aiglobalsolution.org</a></p></div></div>
+          <div class="cmethod"><div class="itile itile--teal"><i class="ph ph-handshake"></i></div><div><h4>Partnerships</h4><p><a href="mailto:krahmaan@aiglobalsolution.org">krahmaan@aiglobalsolution.org</a></p></div></div>
+<a href="#" class="btn btn--outline btn--block" style="margin-top:6px;"><i class="ph ph-calendar-check"></i>Book a Discovery Call</a>
+        </div>
+        <!-- form -->
+        <div class="panel grad-border reveal d1">
+          <h3 style="margin-bottom:6px;">Send us a message</h3>
+          <p style="font-size:14px;color:var(--ink-55);margin-bottom:24px;">We'll route your inquiry to the right team and respond within two business days.</p>
+          <form onsubmit="event.preventDefault();this.reset();var t=document.getElementById('ok');t.style.display='flex';">
+            <div class="form-grid">
+              <div class="field"><label>Full Name</label><input type="text" placeholder="Jane Doe" required></div>
+              <div class="field"><label>Email</label><input type="email" placeholder="jane@email.com" required></div>
+              <div class="field full"><label>I am a…</label>
+                <select required>
+                  <option value="">Select one…</option>
+                  <option>Prospective Participant</option>
+                  <option>Workforce Partner / Board</option>
+                  <option>Nonprofit / Community Org</option>
+                  <option>Employer</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field full"><label>Inquiry Type</label>
+                <select required>
+                  <option value="">Select one…</option>
+                  <option>General Inquiry</option>
+                  <option>Partner With Us</option>
+                  <option>Participant Enrollment</option>
+                  <option>Individual Certification</option>
+                </select>
+              </div>
+              <div class="field full"><label>Message</label><textarea rows="4" placeholder="Tell us about your goals or your cohort…" required></textarea></div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block"><i class="ph ph-paper-plane-tilt"></i>Send Message</button>
+            <div id="ok" style="display:none;align-items:center;gap:10px;margin-top:16px;color:var(--teal-bright);font-size:14px;"><i class="ph ph-check-circle" style="font-size:20px;"></i>Thanks — your message has been received.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="bg-dots"></div>
+        <span class="tag" style="position:relative;">Two Ways In</span>
+        <h2 style="position:relative;">Enroll, or <span class="t-grad-gold">partner with us.</span></h2>
+        <p style="position:relative;">Start your AI career, or bring the AIGS workforce model to your organization.</p>
+        <div class="cta-band__row" style="position:relative;">
+          <a href="programs.html" class="btn btn--primary btn--lg"><i class="ph ph-rocket-launch"></i>Explore Programs</a>
+          <a href="opportunity-ai.html" class="btn btn--outline btn--lg">Become a Partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="site-dark.js" defer></script>
+</body>
+</html>
